@@ -59,7 +59,34 @@ const PRODUCTS = [
       "The flat side presses evenly across the full width of the tube and gathers the rest of the toothpaste at the front."
     ]
   },
-  { name: "Product Four",  desc: "A short line that explains what this object does.", year: "2026", category: "Living",   material: "Ceramic" },
+  {
+    name: "Life-Size Frame (XYZ Tape)",
+    desc: "Pull three tapes from one corner to build a life-size frame of your furniture before you buy.",
+    year: "2026", category: "Tool", material: "ABS, Steel tape",
+    image: "assets/img/product-04.jpg",
+    credit: "Rendered by ChatGPT",
+    alt: "Close-up of a dark gray measuring device with a display, a blue lock button and a braided strap.",
+    // Kept for a future detail page (not shown yet)
+    forWhom: [
+      "People buying large furniture online, such as sofas, beds and wardrobes.",
+      "Early adopters who change furniture often, and people who move a lot."
+    ],
+    features: [
+      "Three tapes extend at right angles from three faces of a small cube body.",
+      "Each tape has its own color: x red, y green, z blue.",
+      "A button locks each tape at the length you want, and another rewinds all at once.",
+      "How the remaining edges connect, the maximum length and the weight are still being decided."
+    ],
+    problem: [
+      "Before buying, it is hard to know whether a large piece of furniture will fit through the front door, the elevator or a bent hallway.",
+      "Measuring one direction at a time leaves only numbers; it does not show whether the piece will catch when all three directions move together."
+    ],
+    solution: [
+      "Extend three tapes at once for the width (x), depth (y) and height (z) of the furniture.",
+      "The tapes become three edges of a box, so you can carry a life-size frame through the passage.",
+      "If it catches, you can see right away which direction, x, y or z, is the problem."
+    ]
+  },
   { name: "Product Five",  desc: "A short line that explains what this object does.", year: "2026", category: "Personal", material: "Stainless steel" },
   { name: "Product Six",   desc: "A short line that explains what this object does.", year: "2026", category: "Home",     material: "Wood" }
 ];
@@ -68,8 +95,8 @@ const PRODUCTS = [
 const SKETCHES = [
   { title: "Brushing Timer", image: "assets/img/sketch-01.jpg", alt: "Pencil sketches of the toothbrush timer holder: brush in, brush lifted, and a two-slot version showing 2:59." },
   { title: "Name Tag Power Strip", image: "assets/img/sketch-02.jpg", alt: "Pencil sketch of a four-outlet power strip with a long panel, and a close-up of the panel showing kettle, Wi-Fi and battery icons." },
-  { title: "Weight Study" },
-  { title: "Folded Edge" },
+  { title: "Flat-Side Toothpaste Cap", image: "assets/img/sketch-03.jpg", alt: "Line sketch of a toothpaste tube with a D-shaped cap, and top views of the cap shape." },
+  { title: "Life-Size Frame", image: "assets/img/sketch-04.jpg", alt: "Line sketch of a box-shaped device with three tapes extending in x, y and z, a strap, and a display showing X, Y, Z in mm with a reset button." },
   { title: "Hold Point" },
   { title: "Quiet Timer" },
   { title: "Pocket Form" },
