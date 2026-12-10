@@ -7,6 +7,7 @@ const PRODUCTS = [
     name: "Lift-to-Start Brushing Timer",
     desc: "Lifting the toothbrush is the start button of a three-minute timer.",
     year: "2026", category: "Bath", material: "ABS, Silicone",
+    link: "works/brushing-timer.html",
     image: "assets/img/product-01.jpg?v=2",
     alt: "Close-up of the brushing timer holder: a soft mint body with a dark screen and a small light bar below it.",
     // Kept for a future detail page (not shown yet)
@@ -84,7 +85,7 @@ const pad = (n) => String(n).padStart(2, "0");
 /* ---------- Render products ---------- */
 const workGrid = document.getElementById("work-grid");
 workGrid.innerHTML = PRODUCTS.map((p, i) => `
-  <article class="product reveal" tabindex="0" aria-label="${p.name}">
+  <${p.link ? `a href="${p.link}"` : `article tabindex="0"`} class="product reveal${p.link ? " product--link" : ""}" aria-label="${p.name}">
     <div class="product__frame placeholder${p.image ? " has-image" : ""}">
       <div class="product__img">${p.image
         ? `<img src="${p.image}" alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
@@ -104,7 +105,7 @@ workGrid.innerHTML = PRODUCTS.map((p, i) => `
       <span>${p.name}</span>
       <span>${p.category}</span>
     </p>
-  </article>
+  </${p.link ? "a" : "article"}>
 `).join("");
 
 /* ---------- Render sketches ---------- */

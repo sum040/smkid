@@ -315,6 +315,9 @@ button {
   cursor: default;
 }
 
+.product--link { display: block; cursor: pointer; }
+.product--link:hover .product__caption span:nth-child(2) { text-decoration: underline; text-underline-offset: 4px; }
+
 .product__frame {
   width: 100%;
   aspect-ratio: 4 / 3;
