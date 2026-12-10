@@ -40,7 +40,24 @@ const PRODUCTS = [
       "One look at the icons tells you exactly which switch to turn off."
     ]
   },
-  { name: "Product Three", desc: "A short line that explains what this object does.", year: "2026", category: "Desk",     material: "ABS" },
+  {
+    name: "Flat-Side Toothpaste Cap",
+    desc: "One flat side keeps it from rolling and squeezes out the last of the toothpaste.",
+    year: "2026", category: "Bath", material: "PP",
+    image: "assets/img/product-03.jpg",
+    alt: "Close-up of a toothpaste tube with a blue cap that has one flat side.",
+    // Kept for a future detail page (not shown yet)
+    problem: [
+      "A toothpaste cap set down while brushing rolls across the sink and falls into the drain or onto the floor.",
+      "The end of the tube is hard to squeeze by hand, so a fair amount of toothpaste gets thrown away."
+    ],
+    solution: [
+      "A round cap with one side cut flat, giving it a D-shaped cross section.",
+      "Set it down and the flat side rests on the counter, so it does not roll.",
+      "When little toothpaste is left, press the edge of the flat side against the end of the tube and push toward the opening.",
+      "The flat side presses evenly across the full width of the tube and gathers the rest of the toothpaste at the front."
+    ]
+  },
   { name: "Product Four",  desc: "A short line that explains what this object does.", year: "2026", category: "Living",   material: "Ceramic" },
   { name: "Product Five",  desc: "A short line that explains what this object does.", year: "2026", category: "Personal", material: "Stainless steel" },
   { name: "Product Six",   desc: "A short line that explains what this object does.", year: "2026", category: "Home",     material: "Wood" }
