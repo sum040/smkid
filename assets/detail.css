@@ -58,6 +58,7 @@
 }
 .d-hero__frame { width: 100%; aspect-ratio: 16 / 10; }
 .d-hero__frame img { object-fit: cover; }
+.d-feature__frame img { object-fit: cover; }
 
 /* Generic block */
 .d-block {
