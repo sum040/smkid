@@ -11,7 +11,7 @@
   --line: rgba(28, 28, 28, 0.14);
   --placeholder: #e8e8e8;    /* gray frame for images */
   --placeholder-ink: rgba(28, 28, 28, 0.35);
-  --accent: #142064;         /* navy point color */
+  --accent: #1c1c1c;         /* point color = soft black (black and white only) */
   --on-accent: #ffffff;
   --on-accent-muted: rgba(255, 255, 255, 0.7);
   --on-accent-line: rgba(255, 255, 255, 0.3);
@@ -573,7 +573,7 @@ button {
 .sketch:hover .sketch__frame.has-image { background: var(--bg); opacity: 0.85; }
 
 /* ==========================================================
-   Navy accent (option B)
+   Point areas (black and white only)
    Selected states, numbers, hover panel, and a navy
    Contact + footer block at the end of the page.
    ========================================================== */
