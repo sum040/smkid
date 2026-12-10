@@ -183,3 +183,13 @@
   transition: background-size 0.7s var(--ease);
 }
 .d-next__link:hover .d-next__name { background-size: 100% 1px; }
+
+/* Display: three screen images side by side */
+.d-screen__frame { width: 100%; aspect-ratio: 16 / 10; }
+.d-screen__frame img { object-fit: cover; }
+.d-credit {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
