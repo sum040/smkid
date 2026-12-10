@@ -7,9 +7,8 @@ const PRODUCTS = [
     name: "Lift-to-Start Brushing Timer",
     desc: "Lifting the toothbrush is the start button of a three-minute timer.",
     year: "2026", category: "Bath", material: "ABS, Silicone",
-    image: "assets/img/product-01.jpg",
-    credit: "Rendered by Gemini",
-    alt: "Two white toothbrush holders with sage green cups. One holds a toothbrush with a dark screen, the other is empty and shows 2:59.",
+    image: "assets/img/product-01.jpg?v=2",
+    alt: "Close-up of the brushing timer holder: a soft mint body with a dark screen and a small light bar below it.",
     // Kept for a future detail page (not shown yet)
     problem: "There is no easy way to know how long you have brushed, so most people stop before the recommended two to three minutes. Turning on a timer with wet hands is a hassle too.",
     solution: [
