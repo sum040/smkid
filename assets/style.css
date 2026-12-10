@@ -355,7 +355,7 @@ button {
 .product:hover .product__info,
 .product:focus-within .product__info { transform: translateY(0); }
 
-.product__info-desc { color: var(--ink-muted); }
+.product__info-desc { color: var(--ink); }
 
 .product__info-specs {
   display: grid;
@@ -582,10 +582,6 @@ button {
 .section__index,
 .product__caption span:first-child { color: var(--accent); }
 
-.product__info { background: var(--accent); color: var(--on-accent); }
-.product__info-desc { color: var(--on-accent); }
-.product__info-specs dt,
-.product__info-credit { color: var(--on-accent-muted); }
 
 .contact,
 .footer { background: var(--accent); color: var(--on-accent); }
