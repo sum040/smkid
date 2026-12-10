@@ -94,7 +94,7 @@ const PRODUCTS = [
 /* Sketches: add `image` (and `alt`) to replace a gray frame */
 const SKETCHES = [
   { title: "Brushing Timer", image: "assets/img/sketch-01.jpg", alt: "Pencil sketches of the toothbrush timer holder: brush in, brush lifted, and a two-slot version showing 2:59." },
-  { title: "Name Tag Power Strip", image: "assets/img/sketch-02.jpg", alt: "Pencil sketch of a four-outlet power strip with a long panel, and a close-up of the panel showing kettle, Wi-Fi and battery icons." },
+  { title: "Name Tag Power Strip", image: "assets/img/sketch-02.jpg?v=2", alt: "Line sketch of a four-outlet power strip with a long slot along its front, and a strip below showing 25W/h, 10W/h, 0W/h and 5W/h." },
   { title: "Flat-Side Toothpaste Cap", image: "assets/img/sketch-03.jpg", alt: "Line sketch of a toothpaste tube with a D-shaped cap, and top views of the cap shape." },
   { title: "Life-Size Frame", image: "assets/img/sketch-04.jpg", alt: "Line sketch of a box-shaped device with three tapes extending in x, y and z, a strap, and a display showing X, Y, Z in mm with a reset button." },
   { title: "Hold Point" },
