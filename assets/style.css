@@ -387,10 +387,10 @@ button {
 .product__caption span:last-child { color: var(--ink-muted); }
 
 /* ==========================================================
-   Sketches — 30 items, 8 per row, image only (no captions, no zoom)
+   Sketches — 30 items, 10 per row x 3 rows, image only (no captions, no zoom)
    ========================================================== */
 .sketches {
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   row-gap: var(--gutter);
 }
 
