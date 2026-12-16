@@ -156,12 +156,11 @@ workGrid.innerHTML = PRODUCTS.map((p, i) => `
 /* ---------- Render sketches ---------- */
 const sketchGrid = document.getElementById("sketch-grid");
 sketchGrid.innerHTML = SKETCHES.map((sk, i) => `
-  <button class="sketch reveal" type="button" data-index="${i}" aria-label="Open sketch ${pad(i + 1)}, ${sk.title}">
+  <div class="sketch reveal">
     <div class="sketch__frame placeholder${sk.image ? " has-image" : ""}">${sk.image
       ? `<img src="${sk.image}" alt="${sk.alt || sk.title}" loading="lazy" decoding="async">`
       : `S—${pad(i + 1)}`}</div>
-    <p class="sketch__caption"><span>${pad(i + 1)}</span><span>${sk.title}</span></p>
-  </button>
+  </div>
 `).join("");
 
 /* ---------- Smooth scroll (Lenis) ---------- */
@@ -215,61 +214,6 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
 
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-
-/* ---------- Lightbox ---------- */
-const lb = document.getElementById("lightbox");
-const lbCount = document.getElementById("lb-count");
-const lbTitle = document.getElementById("lb-title");
-const lbFrame = document.getElementById("lb-frame");
-let lbIndex = 0;
-let lastFocus = null;
-
-const showSketch = (i) => {
-  lbIndex = (i + SKETCHES.length) % SKETCHES.length;
-  lbFrame.style.opacity = 0;
-  setTimeout(() => {
-    const sk = SKETCHES[lbIndex];
-    lbCount.textContent = `${pad(lbIndex + 1)} / ${SKETCHES.length}`;
-    lbTitle.textContent = sk.title;
-    lbFrame.classList.toggle("has-image", !!sk.image);
-    lbFrame.innerHTML = sk.image
-      ? `<img src="${sk.image}" alt="${sk.alt || sk.title}">`
-      : `<span>S—${pad(lbIndex + 1)}</span>`;
-    lbFrame.style.opacity = 1;
-  }, 150);
-};
-
-const openLightbox = (i) => {
-  lastFocus = document.activeElement;
-  lb.hidden = false;
-  showSketch(i);
-  requestAnimationFrame(() => lb.classList.add("is-open"));
-  if (lenis) lenis.stop();
-  document.getElementById("lb-close").focus();
-};
-
-const closeLightbox = () => {
-  lb.classList.remove("is-open");
-  setTimeout(() => { lb.hidden = true; }, 400);
-  if (lenis) lenis.start();
-  if (lastFocus) lastFocus.focus();
-};
-
-sketchGrid.addEventListener("click", (e) => {
-  const item = e.target.closest(".sketch");
-  if (item) openLightbox(Number(item.dataset.index));
-});
-
-document.getElementById("lb-close").addEventListener("click", closeLightbox);
-document.getElementById("lb-prev").addEventListener("click", () => showSketch(lbIndex - 1));
-document.getElementById("lb-next").addEventListener("click", () => showSketch(lbIndex + 1));
-
-document.addEventListener("keydown", (e) => {
-  if (lb.hidden) return;
-  if (e.key === "Escape") closeLightbox();
-  if (e.key === "ArrowRight") showSketch(lbIndex + 1);
-  if (e.key === "ArrowLeft") showSketch(lbIndex - 1);
-});
 
 /* ---------- Works tabs (Products / Sketches) ---------- */
 const tabs = [...document.querySelectorAll(".tabs__btn")];

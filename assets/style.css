@@ -110,14 +110,12 @@ button {
   height: 100%;
 }
 .product__frame.has-image img { object-fit: cover; }
-.sketch__frame.has-image,
-.lightbox__frame.has-image {
+.sketch__frame.has-image {
   background: var(--bg);
   outline: 1px solid var(--line);
   outline-offset: -1px;
 }
-.sketch__frame.has-image img,
-.lightbox__frame.has-image img { object-fit: contain; }
+.sketch__frame.has-image img { object-fit: contain; }
 
 /* ==========================================================
    Header
@@ -389,36 +387,19 @@ button {
 .product__caption span:last-child { color: var(--ink-muted); }
 
 /* ==========================================================
-   Sketches — 30 items, 6 per row
+   Sketches — 30 items, 8 per row, image only (no captions, no zoom)
    ========================================================== */
-.sketches { row-gap: 48px; }
-
-.sketch {
-  grid-column: span 2;
-  text-align: left;
-  display: block;
+.sketches {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  row-gap: var(--gutter);
 }
+
+.sketch { display: block; }
 
 .sketch__frame {
   aspect-ratio: 1 / 1;
   width: 100%;
-  transition: background-color 0.4s var(--ease);
 }
-
-.sketch:hover .sketch__frame,
-.sketch:focus-visible .sketch__frame { background: #dedede; }
-
-.sketch:focus-visible { outline: none; }
-.sketch:focus-visible .sketch__frame { outline: 1px solid var(--ink); outline-offset: 4px; }
-
-.sketch__caption {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  margin-top: 10px;
-  font-size: var(--fs-s);
-}
-
-.sketch__caption span:first-child { color: var(--ink-muted); }
 
 /* ==========================================================
    About
@@ -502,57 +483,6 @@ button {
 .footer__top:hover { color: var(--ink); }
 
 /* ==========================================================
-   Lightbox
-   ========================================================== */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--bg);
-  display: grid;
-  grid-template-rows: var(--header-h) 1fr;
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-
-.lightbox[hidden] { display: none; }
-.lightbox.is-open { opacity: 1; }
-
-.lightbox__bar {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  padding-inline: var(--margin);
-  align-items: center;
-}
-
-.lightbox__count { grid-column: 1 / span 3; color: var(--ink-muted); }
-.lightbox__title { grid-column: 4 / span 6; }
-.lightbox__close { grid-column: 12 / span 1; justify-self: end; }
-.lightbox__close:hover,
-.lightbox__nav:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-.lightbox__stage {
-  display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-  column-gap: var(--gutter);
-  padding: 0 var(--margin) 40px;
-  align-items: center;
-  min-height: 0;
-}
-
-.lightbox__nav--prev { grid-column: 1 / span 1; justify-self: start; }
-.lightbox__nav--next { grid-column: 12 / span 1; justify-self: end; }
-
-.lightbox__frame {
-  grid-column: 4 / span 6;
-  width: min(100%, calc(100vh - var(--header-h) - 40px));
-  aspect-ratio: 1 / 1;
-  justify-self: center;
-  transition: opacity 0.3s var(--ease);
-}
-
-/* ==========================================================
    Scroll reveal
    ========================================================== */
 .reveal {
@@ -572,8 +502,6 @@ button {
    @media (max-width: 640px)  { :root { --cols: 4; --margin: 16px; } }
    ========================================================== */
 
-.lightbox button:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
-.sketch:hover .sketch__frame.has-image { background: var(--bg); opacity: 0.85; }
 
 /* ==========================================================
    Point areas (black and white only)
