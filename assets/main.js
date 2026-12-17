@@ -26,7 +26,7 @@ const PRODUCTS = [
     desc: "See at a glance which switch powers which device.",
     year: "2026", category: "Living", material: "PC, ABS",
     image: "assets/img/product-02.jpg",
-    credit: "Rendered by Gemini",
+    credit: "Rendered by Gemini, ChatGPT",
     alt: "A white four-outlet power strip with a switch for each outlet and a black panel showing a device icon above every switch.",
     // Kept for a future detail page (not shown yet)
     forWhom: "Anyone who uses a power strip, in a studio flat, an office or anywhere else.",
@@ -66,7 +66,7 @@ const PRODUCTS = [
     desc: "Pull three tapes from one corner to build a life-size frame of your furniture before you buy.",
     year: "2026", category: "Tool", material: "ABS, Steel tape",
     image: "assets/img/product-04.jpg",
-    credit: "Rendered by ChatGPT",
+    credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a dark gray measuring device with a display, a blue lock button and a braided strap.",
     // Kept for a future detail page (not shown yet)
     forWhom: [
@@ -96,7 +96,7 @@ const PRODUCTS = [
     year: "2026", category: "Living", material: "ABS, Steel plate",
     image: "assets/img/product-06.jpg?v=2",
     image2: "assets/img/product-06-b.jpg?v=2",
-    credit: "Rendered by Gemini",
+    credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
   }
 ];
