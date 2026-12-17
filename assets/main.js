@@ -132,6 +132,11 @@ const pad = (n) => String(n).padStart(2, "0");
 const workGrid = document.getElementById("work-grid");
 workGrid.innerHTML = PRODUCTS.map((p, i) => `
   <${p.link ? `a href="${p.link}"` : `article tabindex="0"`} class="product reveal${p.link ? " product--link" : ""}${p.image2 ? " has-second" : ""}" aria-label="${p.name}">
+    <p class="product__caption">
+      <span>${pad(i + 1)}</span>
+      <span>${p.name}</span>
+      <span>${p.category}</span>
+    </p>
     <div class="product__frame placeholder${p.image ? " has-image" : ""}">
       <div class="product__img${p.image ? "" : " placeholder"}">${p.image
         ? `<img src="${p.image}" alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
@@ -149,11 +154,6 @@ workGrid.innerHTML = PRODUCTS.map((p, i) => `
         </div>
       </div>
     </div>
-    <p class="product__caption">
-      <span>${pad(i + 1)}</span>
-      <span>${p.name}</span>
-      <span>${p.category}</span>
-    </p>
   </${p.link ? "a" : "article"}>
 `).join("");
 
