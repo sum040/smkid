@@ -818,3 +818,5 @@ button:focus-visible,
 }
 .intro.has-video .intro__title { color: var(--ink); text-shadow: none; }
 .intro { row-gap: 40px; }
+/* Center the capitals in the box: this font sits high in its line box */
+.intro__mark { padding: 0.18em 0.12em 0.03em; }
