@@ -45,8 +45,8 @@ const PRODUCTS = [
     name: "Flat-Side Toothpaste Cap",
     desc: "One flat side keeps it from rolling and squeezes out the last of the toothpaste.",
     year: "2026", category: "Bath", material: "PP",
-    image: "assets/img/product-03.jpg?v=2",
-    image2: "assets/img/product-03-b.jpg?v=2",
+    image: "assets/img/product-03.jpg?v=3", pos: "50% 15%",
+    image2: "assets/img/product-03-b.jpg?v=3",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a toothpaste tube with a blue cap that has one flat side.",
     // Kept for a future detail page (not shown yet)
@@ -148,7 +148,7 @@ workGrid.innerHTML = PRODUCTS.map((p, i) => `
     </p>
     <div class="product__frame placeholder${p.image ? " has-image" : ""}">
       <div class="product__img${p.image ? "" : " placeholder"}">${p.image
-        ? `<img src="${p.image}" alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
+        ? `<img src="${p.image}"${p.pos ? ` style="object-position:${p.pos}"` : ""} alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
         : `Product ${pad(i + 1)} — Render`}</div>
       ${p.image2 ? `<div class="product__img2"><img src="${p.image2}" alt="" loading="lazy" decoding="async"></div>` : ""}
       <div class="product__info" aria-hidden="true">
