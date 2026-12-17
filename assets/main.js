@@ -63,6 +63,24 @@ const PRODUCTS = [
     ]
   },
   {
+    name: "Magnetic Switch Board",
+    desc: "A magnetic board that fits over your light switch.",
+    year: "2026", category: "Living", material: "ABS, Steel plate",
+    image: "assets/img/product-06.jpg?v=2", pos: "88% 50%",
+    image2: "assets/img/product-06-b.jpg?v=3",
+    credit: "Rendered by Gemini, ChatGPT",
+    alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
+  },
+  {
+    name: "Centrifugal Spin Cap",
+    desc: "Spin it by the ring and the last of the sauce gathers at the cap.",
+    year: "2026", category: "Kitchen", material: "ABS, Silicone, Steel bearing",
+    image: "assets/img/product-05.jpg", pos: "50% 30%",
+    image2: "assets/img/product-05-b.jpg",
+    credit: "Rendered by Gemini, ChatGPT",
+    alt: "A gray clamp with a steel bearing and a finger ring, fitted to the bottom of a sauce bottle."
+  },
+  {
     name: "Life-Size Frame (XYZ Tape)",
     desc: "Pull three tapes from one corner to build a life-size frame of your furniture before you buy.",
     year: "2026", category: "Tool", material: "ABS, Steel tape",
@@ -90,24 +108,6 @@ const PRODUCTS = [
       "The tapes become three edges of a box, so you can carry a life-size frame through the passage.",
       "If it catches, you can see right away which direction, x, y or z, is the problem."
     ]
-  },
-  {
-    name: "Centrifugal Spin Cap",
-    desc: "Spin it by the ring and the last of the sauce gathers at the cap.",
-    year: "2026", category: "Kitchen", material: "ABS, Silicone, Steel bearing",
-    image: "assets/img/product-05.jpg", pos: "50% 30%",
-    image2: "assets/img/product-05-b.jpg",
-    credit: "Rendered by Gemini, ChatGPT",
-    alt: "A gray clamp with a steel bearing and a finger ring, fitted to the bottom of a sauce bottle."
-  },
-  {
-    name: "Magnetic Switch Board",
-    desc: "A magnetic board that fits over your light switch.",
-    year: "2026", category: "Living", material: "ABS, Steel plate",
-    image: "assets/img/product-06.jpg?v=2", pos: "88% 50%",
-    image2: "assets/img/product-06-b.jpg?v=3",
-    credit: "Rendered by Gemini, ChatGPT",
-    alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
   }
 ];
 
@@ -116,9 +116,9 @@ const SKETCHES = [
   { title: "Brushing Timer", image: "assets/img/sketch-01.jpg", alt: "Pencil sketches of the toothbrush timer holder: brush in, brush lifted, and a two-slot version showing 2:59." },
   { title: "Name Tag Power Strip", image: "assets/img/sketch-02.jpg?v=2", alt: "Line sketch of a four-outlet power strip with a long slot along its front, and a strip below showing 25W/h, 10W/h, 0W/h and 5W/h." },
   { title: "Flat-Side Toothpaste Cap", image: "assets/img/sketch-03.jpg", alt: "Line sketch of a toothpaste tube with a D-shaped cap, and top views of the cap shape." },
-  { title: "Life-Size Frame", image: "assets/img/sketch-04.jpg", alt: "Line sketch of a box-shaped device with three tapes extending in x, y and z, a strap, and a display showing X, Y, Z in mm with a reset button." },
-  { title: "Bottle Ring", image: "assets/img/sketch-05.jpg", alt: "Line sketches of a ring-shaped tool with a split collar, and a hand turning it on a bottle neck." },
   { title: "Magnetic Board", image: "assets/img/sketch-10.jpg", alt: "Line sketch of a wall board with magnetic pieces and frames, and a side view of a frame on the board." },
+  { title: "Bottle Ring", image: "assets/img/sketch-05.jpg", alt: "Line sketches of a ring-shaped tool with a split collar, and a hand turning it on a bottle neck." },
+  { title: "Life-Size Frame", image: "assets/img/sketch-04.jpg", alt: "Line sketch of a box-shaped device with three tapes extending in x, y and z, a strap, and a display showing X, Y, Z in mm with a reset button." },
   { title: "Divided Box", image: "assets/img/sketch-07.jpg", alt: "Line sketch of two storage boxes with three inner compartments, one square-cornered and one rounded." },
   { title: "Slide Holder", image: "assets/img/sketch-08.jpg", alt: "Line sketch of a two-part holder that slides apart, with a dotted sponge end and a knob on top." },
   { title: "Ice Tray Pop", image: "assets/img/sketch-09.jpg", alt: "Line sketch of a long tray with a small square pressed out of its top, and a cube falling out." },
