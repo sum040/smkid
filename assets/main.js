@@ -293,3 +293,12 @@ if (heroVideo) {
   if (heroVideo.readyState >= 2) on();
   else heroVideo.addEventListener("loadeddata", on, { once: true });
 }
+
+/* iPhone: if autoplay is blocked (for example Low Power Mode), start on the first touch or scroll */
+document.querySelectorAll("video[autoplay]").forEach((v) => {
+  v.muted = true;
+  const start = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  start();
+  ["touchstart", "scroll", "click"].forEach((ev) =>
+    window.addEventListener(ev, start, { once: true, passive: true }));
+});

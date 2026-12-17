@@ -978,3 +978,18 @@ body { min-width: 0; }
 @media (min-width: 768px) and (max-width: 1199px) {
   .section__title { grid-column: 4 / span 4; }
 }
+
+/* Mobile hero fixes (owner iPhone screenshot 2026-12-17) */
+.intro__video::-webkit-media-controls-start-playback-button,
+.intro__video::-webkit-media-controls,
+.d-film__video::-webkit-media-controls-start-playback-button,
+.d-film__video::-webkit-media-controls { display: none !important; -webkit-appearance: none; }
+@media (max-width: 767px) {
+  /* Two highlighted lines need room, or the second box covers the first */
+  .intro__title { line-height: 1.32; }
+  /* Lighter video: less dark layer */
+  .intro__video { filter: none; }
+  .intro__shade {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.45) 100%);
+  }
+}
