@@ -46,6 +46,7 @@ const PRODUCTS = [
     desc: "One flat side keeps it from rolling and squeezes out the last of the toothpaste.",
     year: "2026", category: "Bath", material: "PP",
     image: "assets/img/product-03.jpg?v=2",
+    image2: "assets/img/product-03-b.jpg",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a toothpaste tube with a blue cap that has one flat side.",
     // Kept for a future detail page (not shown yet)
