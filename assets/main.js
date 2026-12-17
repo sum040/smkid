@@ -91,7 +91,15 @@ const PRODUCTS = [
       "If it catches, you can see right away which direction, x, y or z, is the problem."
     ]
   },
-  { name: "Product Five",  desc: "A short line that explains what this object does.", year: "2026", category: "Personal", material: "Stainless steel" },
+  {
+    name: "Centrifugal Spin Cap",
+    desc: "Spin it by the ring and the last of the sauce gathers at the cap.",
+    year: "2026", category: "Kitchen", material: "ABS, Silicone, Steel bearing",
+    image: "assets/img/product-05.jpg", pos: "50% 30%",
+    image2: "assets/img/product-05-b.jpg",
+    credit: "Rendered by Gemini, ChatGPT",
+    alt: "A gray clamp with a steel bearing and a finger ring, fitted to the bottom of a sauce bottle."
+  },
   {
     name: "Magnetic Switch Board",
     desc: "A magnetic board that fits over your light switch.",
