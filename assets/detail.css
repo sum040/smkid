@@ -210,3 +210,14 @@
 /* Specs: three-quarter product view above the table (owner 2026-12-17) */
 .d-angle { grid-column: 1 / -1; margin: 0 0 48px; }
 .d-angle img { display: block; width: 100%; height: auto; }
+
+/* Detail titles use the display font (owner 2026-12-17) */
+.d-title__name,
+.d-heading,
+.d-step__title,
+.d-next__name {
+  font-family: "Neurimbo Gothic", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
