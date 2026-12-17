@@ -37,8 +37,15 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     const top = frame.getBoundingClientRect().top + window.scrollY;
     const h = Math.max(320, window.innerHeight - top - 40);
     frame.style.setProperty("--hero-h", h + "px");
-    // Wider than 2.3:1 would cut the product, so narrow the frame instead.
-    frame.style.setProperty("--hero-w", Math.round(h * 2.3) + "px");
+    // Wider than 2.3:1 would cut the product, so narrow the frame instead,
+    // snapped to whole grid columns from the left edge.
+    const W = frame.parentElement.clientWidth -
+      parseFloat(getComputedStyle(frame.parentElement).paddingLeft) -
+      parseFloat(getComputedStyle(frame.parentElement).paddingRight);
+    const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gutter")) || 20;
+    const col = (W - 11 * g) / 12;
+    const n = Math.max(1, Math.min(12, Math.floor((h * 2.3 + g) / (col + g))));
+    frame.style.setProperty("--hero-w", (n * col + (n - 1) * g) + "px");
   }
   fit();
   window.addEventListener("resize", fit);

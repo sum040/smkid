@@ -231,3 +231,4 @@
 .d-hero { margin-top: 32px; }
 .d-hero__frame { background: none; margin-inline: auto; max-width: var(--hero-w, 100%); }
 .d-hero__frame img { object-fit: cover; object-position: 50% 55%; }
+.d-hero__frame { margin-inline: 0; }
