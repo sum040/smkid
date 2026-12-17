@@ -92,7 +92,7 @@ const PRODUCTS = [
   { name: "Product Five",  desc: "A short line that explains what this object does.", year: "2026", category: "Personal", material: "Stainless steel" },
   {
     name: "Magnetic Switch Board",
-    desc: "A magnetic board that fits over the light switch, so small notes and keys stay right where you turn off the lights.",
+    desc: "A magnetic board that fits over your light switch.",
     year: "2026", category: "Living", material: "ABS, Steel plate",
     image: "assets/img/product-06.jpg?v=2",
     image2: "assets/img/product-06-b.jpg?v=2",
