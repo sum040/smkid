@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="../assets/style.css?v=42">
-  <link rel="stylesheet" href="../assets/detail.css?v=50">
+  <link rel="stylesheet" href="../assets/detail.css?v=52">
 </head>
 <body>
 
@@ -72,47 +72,17 @@
       <p class="d-credit">Rendered by Gemini, ChatGPT</p>
     </section>
 
-    <!-- How it works: motion (owner 2026-12-17) -->
+    <!-- How it works: 3D motion (owner 2026-12-17) -->
     <section class="grid d-block">
       <p class="d-label">How it works</p>
-      <figure class="d-howto reveal" aria-label="Animation: a lever cap goes onto the light switch, then the magnetic board attaches around it, magnets, a note, a photo and a key go on the board, and the switch still works through the board.">
-        <svg viewBox="0 0 600 420" role="img" aria-hidden="true">
-          <!-- wall plate -->
-          <rect class="hw-plate" x="230" y="90" width="140" height="240" rx="12"/>
-          <!-- switches -->
-          <rect class="hw-switch" x="276" y="130" width="48" height="66" rx="6"/>
-          <rect class="hw-switch" x="276" y="224" width="48" height="66" rx="6"/>
-          <!-- board with two openings -->
-          <g class="hw-board">
-            <path fill-rule="evenodd" d="M150 60 h300 a16 16 0 0 1 16 16 v268 a16 16 0 0 1 -16 16 h-300 a16 16 0 0 1 -16 -16 v-268 a16 16 0 0 1 16 -16 z
-              M270 124 h60 a6 6 0 0 1 6 6 v66 a6 6 0 0 1 -6 6 h-60 a6 6 0 0 1 -6 -6 v-66 a6 6 0 0 1 6 -6 z
-              M270 218 h60 a6 6 0 0 1 6 6 v66 a6 6 0 0 1 -6 6 h-60 a6 6 0 0 1 -6 -6 v-66 a6 6 0 0 1 6 -6 z"/>
-            <circle class="hw-magnet hw-magnet--1" cx="190" cy="120" r="14"/>
-            <rect class="hw-magnet hw-magnet--2" x="176" y="160" width="26" height="26" rx="3"/>
-            <rect class="hw-note" x="372" y="110" width="58" height="72" rx="2"/>
-            <g class="hw-deco hw-deco--photo">
-              <rect x="364" y="228" width="74" height="58" rx="2" fill="#fff" stroke="#1c1c1c" stroke-width="1.2"/>
-              <polyline points="370,278 390,256 404,270 414,260 432,278" fill="none" stroke="#1c1c1c" stroke-width="1.2"/>
-              <circle cx="401" cy="226" r="7" fill="#81AFB6" stroke="#1c1c1c" stroke-width="1.2"/>
-            </g>
-            <g class="hw-deco hw-deco--key">
-              <circle cx="189" cy="236" r="10" fill="none" stroke="#1c1c1c" stroke-width="1.2"/>
-              <line x1="189" y1="246" x2="189" y2="290" stroke="#1c1c1c" stroke-width="1.2"/>
-              <line x1="189" y1="278" x2="198" y2="278" stroke="#1c1c1c" stroke-width="1.2"/>
-              <line x1="189" y1="286" x2="196" y2="286" stroke="#1c1c1c" stroke-width="1.2"/>
-              <rect x="181" y="218" width="16" height="10" rx="2" fill="#d9d9d9" stroke="#1c1c1c" stroke-width="1.2"/>
-            </g>
-          </g>
-          <!-- levers on the switches -->
-          <g class="hw-lever hw-lever--1"><rect x="286" y="122" width="28" height="56" rx="5"/></g>
-          <g class="hw-lever hw-lever--2"><rect x="286" y="216" width="28" height="56" rx="5"/></g>
-        </svg>
+      <figure class="d-howto d-howto3d reveal" aria-label="3D animation: a lever cap goes onto each light switch, the magnetic board attaches around them, magnets, a note, a photo and a key go on the board, and the switch still works through the board.">
+        <div class="d-howto3d__stage"></div>
         <ol class="d-howto__steps">
-          <li class="hw-step hw-step--1"><span>01</span>Switch</li>
-          <li class="hw-step hw-step--2"><span>02</span>Lever on</li>
-          <li class="hw-step hw-step--3"><span>03</span>Board on</li>
-          <li class="hw-step hw-step--4"><span>04</span>Decorate</li>
-          <li class="hw-step hw-step--5"><span>05</span>Switch as usual</li>
+          <li class="hw-step"><span>01</span>Switch</li>
+          <li class="hw-step"><span>02</span>Lever on</li>
+          <li class="hw-step"><span>03</span>Board on</li>
+          <li class="hw-step"><span>04</span>Decorate</li>
+          <li class="hw-step"><span>05</span>Switch as usual</li>
         </ol>
       </figure>
     </section>
@@ -172,6 +142,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="../assets/howto3d.js?v=2"></script>
   <script src="../assets/detail.js?v=36"></script>
   <script src="../assets/cursor.js?v=4"></script>
   <script src="../assets/header.js?v=2"></script>

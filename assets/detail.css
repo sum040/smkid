@@ -520,3 +520,11 @@
 @keyframes hw-t3 { 0%, 24% { opacity: 0.45; color: var(--ink-muted); } 27%, 40% { opacity: 1; color: var(--ink); } 43%, 100% { opacity: 0.45; color: var(--ink-muted); } }
 @keyframes hw-t4 { 0%, 42% { opacity: 0.45; color: var(--ink-muted); } 45%, 66% { opacity: 1; color: var(--ink); } 69%, 100% { opacity: 0.45; color: var(--ink-muted); } }
 @keyframes hw-t5 { 0%, 68% { opacity: 0.45; color: var(--ink-muted); } 71%, 90% { opacity: 1; color: var(--ink); } 93%, 100% { opacity: 0.45; color: var(--ink-muted); } }
+
+/* How it works in 3D (replaces the line drawing) */
+.d-howto3d__stage { grid-column: 1 / span 6; aspect-ratio: 3 / 2; background: #efefed; overflow: hidden; }
+.d-howto3d__stage canvas { display: block; width: 100%; height: auto; }
+.d-howto3d .hw-step { animation: none !important; transition: opacity 0.5s ease, color 0.5s ease; }
+.d-howto3d .hw-step.is-on { opacity: 1; color: var(--ink); }
+@media (max-width: 1199px) { .d-howto3d__stage { grid-column: 1 / span 8; } }
+@media (max-width: 767px) { .d-howto3d__stage { grid-column: 1 / -1; } }
