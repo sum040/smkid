@@ -94,8 +94,8 @@ const PRODUCTS = [
     name: "Magnetic Switch Board",
     desc: "A magnetic board that fits over the light switch, so small notes and keys stay right where you turn off the lights.",
     year: "2026", category: "Living", material: "ABS, Steel plate",
-    image: "assets/img/product-06.jpg",
-    image2: "assets/img/product-06-b.jpg",
+    image: "assets/img/product-06.jpg?v=2",
+    image2: "assets/img/product-06-b.jpg?v=2",
     credit: "Rendered by Gemini",
     alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
   }
