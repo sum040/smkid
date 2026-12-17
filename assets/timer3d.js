@@ -2,7 +2,7 @@
    Shape comes from the designer's Rhino model (assets/models/brushing-timer.glb),
    colored like the product renders.
    Sensor based: an infrared sensor inside the slot notices the brush leave / return.
-   13s loop: brush in -> lift (sensor) -> 3:00 counts down -> 0:00 -> put back (screen off).
+   16.5s loop: brush in -> lift (sensor) -> 3:00 counts in real seconds -> fade skips ahead -> 0:05..0:00 -> put back (screen off).
    200mm telephoto view. Renders only while on screen. */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -155,10 +155,12 @@ function init(fig) {
   }
 
   // ---------- Timeline (16s) ----------
-  const LOOP = 13;
+  const LOOP = 16.5;
   const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const prog = (t, a, b) => ease((t - a) / (b - a));
-  const T = { lift: [1.5, 3.0], start: 3.0, end: 9.0, back: [10.0, 11.6] };
+  // Real seconds: 3:00 -> 2:56, then a fade skips ahead, then 0:05 -> 0:00.
+  const T = { lift: [1.5, 3.0], start: 3.0, skip: 7.4, end: 12.4, back: [13.4, 15.0] };
+  const FADE = 0.6;
 
   let lastT = 0;
   function frameAt(t) {
@@ -171,16 +173,18 @@ function init(fig) {
 
     // sensor pulse right after the brush leaves and right after it returns
     const pulseAt = (a) => { const k = (t - a) / 0.9; return k > 0 && k < 1 ? k : -1; };
-    const k = Math.max(pulseAt(1.9), pulseAt(11.4));
+    const k = Math.max(pulseAt(1.9), pulseAt(14.8));
     if (k >= 0) { pulse.material.opacity = 0.9 * (1 - k); pulse.scale.setScalar(1 + k * 0.5); } else pulse.material.opacity = 0;
 
     // countdown: 3:00 at start, 0:01 just before the end screen
-    const sec = t < T.start ? 180 : t >= T.end ? 0 : 180 - Math.floor(179 * (t - T.start) / (T.end - T.start));
-    const mode = t < T.start || t >= 11.4 ? "off" : t < T.end ? "start" : "end";
+    const sec = t < T.start ? 180 : t < T.skip ? 180 - Math.floor(t - T.start) : t < T.end ? 5 - Math.floor(t - T.skip) : 0;
+    const fade = Math.max(0, 1 - Math.abs(t - T.skip) / FADE);
+    grade.uniforms.uFade.value = fade * fade * (3 - 2 * fade);
+    const mode = t < T.start || t >= 14.8 ? "off" : t < T.end ? "start" : "end";
     drawScreen(mode, sec, t);
     barMat.emissiveIntensity = mode === "off" ? 0 : mode === "end" ? (Math.floor(t * 2) % 2 ? 0.4 : 2.2) : 1.4;
 
-    const bounds = [1.5, 3.0, 9.0, 10.0, 13];
+    const bounds = [1.5, 3.0, 12.4, 13.4, 16.5];
     const active = bounds.findIndex((b) => t < b);
     steps.forEach((s, i) => s.classList.toggle("is-on", i === active));
   }
@@ -196,10 +200,10 @@ function init(fig) {
   composer.addPass(ao);
   composer.addPass(new OutputPass());
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 } },
+    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uFade: { value: 0 } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
     fragmentShader: `
-      uniform sampler2D tDiffuse; uniform float uTime; varying vec2 vUv;
+      uniform sampler2D tDiffuse; uniform float uTime; uniform float uFade; varying vec2 vUv;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
       void main(){
         vec3 c = texture2D(tDiffuse, vUv).rgb;
@@ -208,6 +212,7 @@ function init(fig) {
         c += mix(vec3(-0.006, 0.0, 0.01), vec3(0.012, 0.006, -0.006), smoothstep(0.3, 0.9, l));
         vec2 d = vUv - 0.5; c *= 1.0 - 0.1 * smoothstep(0.3, 1.0, dot(d, d) * 2.2);
         c += (hash(vUv * 1000.0 + uTime) - 0.5) * 0.012;
+        c = mix(c, vec3(0.863, 0.863, 0.859), uFade);
         gl_FragColor = vec4(c, 1.0);
       }`
   });
