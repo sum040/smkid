@@ -716,3 +716,7 @@ button:focus-visible,
   min-width: 0;
   padding-left: 0;
 }
+
+/* Cursor dot: bigger, clearer grow on hover (2026-12-17) */
+.cursor-dot { transition: opacity 0.3s ease, width 0.5s var(--ease), height 0.5s var(--ease); }
+.cursor-dot.is-hot { width: 64px; height: 64px; opacity: 0.55; }
