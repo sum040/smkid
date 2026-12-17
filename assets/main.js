@@ -26,7 +26,7 @@ const PRODUCTS = [
     desc: "See at a glance which switch powers which device.",
     year: "2026", category: "Living", material: "PC, ABS",
     image: "assets/img/product-02.jpg?v=3",
-    image2: "assets/img/product-02-b.jpg?v=2",
+    image2: "assets/img/product-02-b.jpg?v=4",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a cream and blue power strip: a black panel shows a name and watt use for each outlet, with a glowing power button.",
     // Kept for a future detail page (not shown yet)
@@ -97,7 +97,7 @@ const PRODUCTS = [
     desc: "A magnetic board that fits over your light switch.",
     year: "2026", category: "Living", material: "ABS, Steel plate",
     image: "assets/img/product-06.jpg?v=2",
-    image2: "assets/img/product-06-b.jpg?v=2",
+    image2: "assets/img/product-06-b.jpg?v=3",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
   }
@@ -152,7 +152,7 @@ workGrid.innerHTML = PRODUCTS.map((p, i) => `
       <div class="product__img${p.image ? "" : " placeholder"}">${p.image
         ? `<img src="${p.image}"${p.pos ? ` style="object-position:${p.pos}"` : ""} alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
         : `Product ${pad(i + 1)} — Render`}</div>
-      ${p.image2 ? `<div class="product__img2"><img src="${p.image2}" alt="" loading="lazy" decoding="async"></div>` : ""}
+      ${p.image2 ? `<div class="product__img2"${p.bg2 ? ` style="background:${p.bg2}"` : ""}><img src="${p.image2}"${p.fit2 ? ` style="object-fit:${p.fit2}"` : ""} alt="" loading="lazy" decoding="async"></div>` : ""}
       <div class="product__info" aria-hidden="true">
         <div class="product__info-inner">
           <p class="product__info-desc">${p.desc}</p>
