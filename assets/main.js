@@ -128,7 +128,7 @@ const SKETCHES = [
   { title: "Sock Hanger", image: "assets/img/sketch-13.jpg", alt: "Line sketch of a hanger with a hook and two clips, each holding a sock." },
   { title: "Under-Desk Hook", image: "assets/img/sketch-14.jpg", alt: "Line sketch of a desk with a rail under the top and hooks holding a bag and a mouse." },
   { title: "Towel Bar", image: "assets/img/sketch-15.jpg", alt: "Line sketches of a wall-mounted bar, a single long bar, and a towel hung over a bar." },
-  { title: "Face Stand", image: "assets/img/sketch-16.jpg", alt: "Line sketch of a small stand with a rounded rectangle head showing a simple face." },
+  { title: "Slot Box", image: "assets/img/sketch-16.jpg?v=2", alt: "Pencil sketch of a long box with five square slots, two of them shaded, and a turning arrow above." },
   { title: "Clip Rail", image: "assets/img/sketch-17.jpg", alt: "Pencil sketch of a small clip, a long rail with a slot, and a sheet of paper hung from the rail by a clip." },
   { title: "Straw Handle", image: "assets/img/sketch-18.jpg", alt: "Pencil sketch of a square cup with a C-shaped handle and a straw clip, and the handle piece on its own." },
   { title: "Charging Strip", image: "assets/img/sketch-19.jpg", alt: "Pencil sketches of a slim power strip, and strips with a round wireless charging pad." },
