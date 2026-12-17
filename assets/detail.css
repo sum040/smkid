@@ -312,3 +312,41 @@
   .d-next__back { grid-column: 1 / -1; grid-row: 2; }
   .d-next__link { grid-column: 1 / -1; justify-self: start; text-align: left; }
 }
+
+/* Simple detail pages for products 02-06 (2026-12-17) */
+.d-feature--portrait,
+.d-feature--landscape { align-items: center; }
+.d-feature__frame--natural { aspect-ratio: auto; margin: 0; }
+.d-feature__frame--natural img { display: block; width: 100%; height: auto; }
+.d-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  row-gap: 14px;
+  font-size: var(--fs-m);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.d-list li { padding-left: 20px; position: relative; }
+.d-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 2px;
+  background: var(--point);
+}
+@media (max-width: 1199px) {
+  .d-feature--portrait .d-feature__frame { grid-column: 1 / span 6 !important; }
+  .d-feature--portrait .d-feature__text { grid-column: 7 / -1 !important; }
+  .d-feature--landscape .d-feature__frame { grid-column: 1 / -1 !important; }
+  .d-feature--landscape .d-feature__text { grid-column: 1 / -1 !important; margin-top: 24px; }
+}
+@media (max-width: 767px) {
+  .d-feature--portrait .d-feature__frame,
+  .d-feature--portrait .d-feature__text { grid-column: 1 / -1 !important; }
+  .d-feature--portrait .d-feature__text { margin-top: 24px; }
+  .d-sketch { grid-column: 1 / -1; }
+}

@@ -44,7 +44,7 @@ document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
       parseFloat(getComputedStyle(frame.parentElement).paddingRight);
     const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--gutter")) || 20;
     const col = (W - 11 * g) / 12;
-    const n = Math.max(1, Math.min(12, Math.floor((h * 2.3 + g) / (col + g))));
+    const n = Math.max(1, Math.min(12, Math.floor((h * (parseFloat(frame.dataset.ratio) || 2.3) + g) / (col + g))));
     frame.style.setProperty("--hero-w", (n * col + (n - 1) * g) + "px");
   }
   fit();

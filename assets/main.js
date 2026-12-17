@@ -23,6 +23,7 @@ const PRODUCTS = [
   },
   {
     name: "Name Tag Power Strip",
+    link: "works/name-tag-power-strip.html",
     desc: "See at a glance which switch powers which device.",
     year: "2026", category: "Living", material: "PC, ABS",
     image: "assets/img/product-02.jpg?v=3",
@@ -44,6 +45,7 @@ const PRODUCTS = [
   },
   {
     name: "Flat-Side Toothpaste Cap",
+    link: "works/flat-side-toothpaste-cap.html",
     desc: "One flat side keeps it from rolling and squeezes out the last of the toothpaste.",
     year: "2026", category: "Bath", material: "PP",
     image: "assets/img/product-03.jpg?v=4", pos: "50% 15%",
@@ -64,6 +66,7 @@ const PRODUCTS = [
   },
   {
     name: "Magnetic Switch Board",
+    link: "works/magnetic-switch-board.html",
     desc: "A magnetic board that fits over your light switch.",
     year: "2026", category: "Living", material: "ABS, Steel plate",
     image: "assets/img/product-06.jpg?v=2", pos: "88% 50%",
@@ -73,6 +76,7 @@ const PRODUCTS = [
   },
   {
     name: "Centrifugal Spin Cap",
+    link: "works/centrifugal-spin-cap.html",
     desc: "Spin it by the ring and the last of the sauce gathers at the cap.",
     year: "2026", category: "Kitchen", material: "ABS, Silicone, Steel bearing",
     image: "assets/img/product-05.jpg", pos: "50% 30%",
@@ -82,6 +86,7 @@ const PRODUCTS = [
   },
   {
     name: "Life-Size Frame (XYZ Tape)",
+    link: "works/life-size-frame.html",
     desc: "Pull three tapes from one corner to build a life-size frame of your furniture before you buy.",
     year: "2026", category: "Tool", material: "ABS, Steel tape",
     image: "assets/img/product-04.jpg?v=2",
