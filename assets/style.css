@@ -803,3 +803,7 @@ button:focus-visible,
   font-synthesis: none;
   letter-spacing: 0;
 }
+
+/* Header hides on scroll down, returns on scroll up (owner 2026-12-17) */
+.header { transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
+.header.is-hidden { transform: translateY(-100%); }
