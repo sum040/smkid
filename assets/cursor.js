@@ -20,8 +20,8 @@
   document.addEventListener("mouseleave", () => { shown = false; dot.classList.remove("is-visible"); });
 
   const tick = () => {
-    cx += (x - cx) * 0.18;
-    cy += (y - cy) * 0.18;
+    cx += (x - cx) * 0.3;
+    cy += (y - cy) * 0.3;
     dot.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
     requestAnimationFrame(tick);
   };

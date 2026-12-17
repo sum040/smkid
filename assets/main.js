@@ -174,7 +174,7 @@ const reduceMotion = false;
 let lenis = null;
 
 if (window.Lenis && !reduceMotion) {
-  lenis = new Lenis({ duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.18, smoothWheel: true });
   const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 }
@@ -186,7 +186,7 @@ document.querySelectorAll("[data-scroll]").forEach((link) => {
     if (target === null) return;
     e.preventDefault();
     if (lenis) {
-      lenis.scrollTo(target, { offset: 0, duration: 1.6 });
+      lenis.scrollTo(target, { offset: 0, duration: 1.0 });
     } else {
       const y = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
