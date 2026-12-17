@@ -25,9 +25,10 @@ const PRODUCTS = [
     name: "Name Tag Power Strip",
     desc: "See at a glance which switch powers which device.",
     year: "2026", category: "Living", material: "PC, ABS",
-    image: "assets/img/product-02.jpg",
+    image: "assets/img/product-02.jpg?v=3",
+    image2: "assets/img/product-02-b.jpg",
     credit: "Rendered by Gemini, ChatGPT",
-    alt: "A white four-outlet power strip with a switch for each outlet and a black panel showing a device icon above every switch.",
+    alt: "Close-up of a cream and blue power strip: a black panel shows a name and watt use for each outlet, with a glowing power button.",
     // Kept for a future detail page (not shown yet)
     forWhom: "Anyone who uses a power strip, in a studio flat, an office or anywhere else.",
     problem: [
