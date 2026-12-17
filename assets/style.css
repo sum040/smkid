@@ -797,3 +797,9 @@ button:focus-visible,
   font-weight: 400;
   font-synthesis: none;
 }
+.section__title {
+  font-family: "Neurimbo Gothic", "Pretendard", sans-serif;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
