@@ -807,3 +807,14 @@ button:focus-visible,
 /* Header hides on scroll down, returns on scroll up (owner 2026-12-17) */
 .header { transition: transform 0.6s cubic-bezier(0.45, 0, 0.2, 1); will-change: transform; }
 .header.is-hidden { transform: translateY(-100%); }
+
+/* Hero title: square highlight block in the point color (owner 2026-12-17) */
+.intro__mark {
+  background: var(--point);
+  color: var(--ink);
+  padding: 0.02em 0.12em 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.intro.has-video .intro__title { color: var(--ink); text-shadow: none; }
+.intro { row-gap: 40px; }
