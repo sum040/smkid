@@ -64,7 +64,7 @@ body {
   line-height: var(--lh-text);
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
-  min-width: 1200px; /* PC only for now. Remove when responsive is added. */
+
 }
 
 h1, h2, h3, p, dl, dd { margin: 0; }
@@ -829,4 +829,152 @@ button:focus-visible,
 .product__img2 img {
   flex: none; max-width: none;
   width: calc(4 * (100cqw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter));
+}
+
+/* ==========================================================
+   Responsive (2026-12-17)
+   Desktop (1200px+) is unchanged. Below that the grid keeps 12 columns,
+   only spacing, type and placements change.
+   - Tablet: 768-1199px
+   - Mobile: up to 767px
+   - Product hover layout only on wide screens with a mouse;
+     elsewhere the info sits under the image.
+   ========================================================== */
+body { min-width: 0; }
+
+@media (max-width: 1199px) {
+  :root {
+    --margin: 32px;
+    --gutter: 16px;
+    --fs-xl: 44px;
+    --fs-xxl: 88px;
+    --space-section: 140px;
+  }
+  .sketches { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .about__lead { grid-column: 1 / -1; }
+  .about__body { grid-column: 1 / span 6; }
+  .about__facts { grid-column: 8 / span 5; }
+  .contact__text { grid-column: 1 / -1; }
+  .contact__mail { grid-column: 1 / -1; }
+}
+
+/* Products without hover: tablets, phones and any touch screen */
+@media (max-width: 1023px), (hover: none) {
+  .product__frame {
+    display: block;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+  .product__img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .product__img2 { display: none; }
+  .product__info {
+    height: auto;
+    overflow: visible;
+    margin-left: 0 !important;
+    padding: 20px var(--margin) 0;
+  }
+  .product__info-inner {
+    width: auto;
+    padding: 0;
+    gap: 16px;
+    opacity: 1;
+    transform: none;
+  }
+  .product__info-inner::before { display: none; }
+  .product__info-credit { margin-top: 0; }
+  .product__info-desc { font-size: var(--fs-m); }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --margin: 20px;
+    --gutter: 12px;
+    --fs-s: 14px;
+    --fs-m: 16px;
+    --fs-l: 24px;
+    --fs-xl: 30px;
+    --fs-xxl: 48px;
+    --space-section: 100px;
+    --space-head: 40px;
+    --header-h: 56px;
+  }
+
+  /* Header: logo left, menu right, studio name hidden */
+  .header__logo { grid-column: 1 / span 5; }
+  .header__desc { display: none; }
+  .header__nav {
+    grid-column: 6 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 18px;
+  }
+
+  /* Hero */
+  .intro {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 60px);
+    padding-bottom: 24px;
+    row-gap: 28px;
+  }
+  .intro__title { grid-column: 1 / -1; }
+  .intro__meta { grid-column: 1 / -1; padding-top: 16px; }
+
+  /* Section heads */
+  .section__index { grid-column: 1 / span 2; }
+  .section__title { grid-column: 3 / span 6; }
+  .section__count { grid-column: 9 / -1; }
+  .tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  /* Works */
+  .work { row-gap: 56px; }
+  .product__img { aspect-ratio: 4 / 3; }
+  .product__caption { grid-template-columns: 36px 1fr auto; margin-bottom: 10px; }
+  .sketches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* About */
+  .about { row-gap: 40px; }
+  .about__body,
+  .about__facts { grid-column: 1 / -1; }
+  .about__body { font-size: var(--fs-m); }
+
+  /* Contact */
+  .contact { padding-top: 80px; padding-bottom: 100px; }
+  .contact__text { margin-bottom: 20px; }
+  .contact__mail { font-size: 28px; word-break: break-all; }
+
+  /* Footer */
+  .footer__inner { height: 64px; }
+  .footer__inner p:first-child { grid-column: 1 / span 6; }
+  .footer__inner p:nth-child(2) { display: none; }
+  .footer__top { grid-column: 7 / -1; }
+
+  /* Cursor dot is mouse only already; keep the highlight box tight on small type */
+  .intro__mark { padding: 0.16em 0.1em 0.02em; }
+}
+
+@media (max-width: 1199px) {
+  .tabs__btn,
+  .footer__top,
+  .header__nav a { white-space: nowrap; }
+  .tabs {
+    grid-column: 8 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .tabs { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .section__title { grid-column: 4 / span 4; }
 }
