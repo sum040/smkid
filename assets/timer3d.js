@@ -2,7 +2,7 @@
    Shape comes from the designer's Rhino model (assets/models/brushing-timer.glb),
    colored like the product renders.
    Sensor based: an infrared sensor inside the slot notices the brush leave / return.
-   16s loop: brush in -> lift (sensor) -> 3:00 -> cat -> guide -> 0:00 -> put back.
+   13s loop: brush in -> lift (sensor) -> 3:00 counts down -> 0:00 -> put back (screen off).
    200mm telephoto view. Renders only while on screen. */
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -139,53 +139,26 @@ function init(fig) {
   brush.position.copy(BRUSH_IN);
   scene.add(brush);
 
-  // ---------- Screen drawing (follows the GUI renders in the Display section) ----------
-  // Thin white numbers, small uppercase caption, line-art pixel pictures taken from the renders.
-  const img = (name) => { const i = new Image(); i.src = new URL(`./img/${name}`, import.meta.url).href; i.onload = () => { if (!running) { frameAt(lastT); composer.render(); } }; return i; };
-  const pics = { guide: img("gui-guide.png"), cat: img("gui-cat.png"), yarn: img("gui-yarn.png") };
+  // ---------- Screen drawing: numbers only, thin type like the GUI renders ----------
   const F = "Pretendard, -apple-system, Helvetica, Arial, sans-serif";
-  if (document.fonts) ["200 120px", "300 17px", "300 40px"].forEach((f) => document.fonts.load(`${f} Pretendard`, "0123:456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!").then(() => { if (!running) { frameAt(lastT); composer.render(); } }));
+  if (document.fonts) document.fonts.load("200 140px Pretendard", "0123456789:").then(() => { if (!running) { frameAt(lastT); composer.render(); } });
   const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
-  const caption = (txt, y) => {
-    cx.font = `300 17px ${F}`;
-    if ("letterSpacing" in cx) cx.letterSpacing = "0.6px";
-    cx.fillText(txt, 256, y);
-    if ("letterSpacing" in cx) cx.letterSpacing = "0px";
-  };
-  const pic = (im, x, y, w, rot = 0) => {
-    if (!im.complete || !im.naturalWidth) return;
-    const h = w * im.naturalHeight / im.naturalWidth;
-    cx.save(); cx.translate(x, y); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.restore();
-  };
   function drawScreen(mode, sec, t) {
     cx.clearRect(0, 0, 512, 320);
-    cx.imageSmoothingEnabled = true;
-    if (mode === "off") { tex.needsUpdate = true; return; }
-    cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
-    if (mode === "start" || mode === "end") {
-      const blinkOff = mode === "end" && Math.floor(t * 2) % 2 === 1;
-      if (!blinkOff) { cx.font = `200 124px ${F}`; cx.fillText(mode === "end" ? "0:00" : fmt(sec), 256, 140); }
-      caption(mode === "end" ? "GREAT JOB!" : "KEEP YOUR TEETH CLEAN", 236);
-    } else {
-      cx.font = `300 40px ${F}`; cx.fillText(fmt(sec), 256, 62);
-      if (mode === "guide") {
-        // brush moves gently up and down with the arrows
-        pic(pics.guide, 256, 150 + Math.sin(t * 5) * 3, 262);
-      } else {
-        // cat rolls a little, yarn rolls beside it
-        pic(pics.cat, 232, 148 + Math.abs(Math.sin(t * 3)) * -4, 116, Math.sin(t * 3) * 0.06);
-        pic(pics.yarn, 318 + Math.sin(t * 2) * 6, 166, 58);
-      }
-      caption(mode === "guide" ? "BRUSH UP AND DOWN" : "BRUSH TEETH TO PLAY WITH CAT", 240);
+    const blinkOff = mode === "end" && Math.floor(t * 2) % 2 === 1;
+    if (mode !== "off" && !blinkOff) {
+      cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
+      cx.font = `200 140px ${F}`;
+      cx.fillText(fmt(sec), 256, 166);
     }
     tex.needsUpdate = true;
   }
 
   // ---------- Timeline (16s) ----------
-  const LOOP = 16;
+  const LOOP = 13;
   const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   const prog = (t, a, b) => ease((t - a) / (b - a));
-  const T = { lift: [1.5, 3.0], start: 3.0, cat: 4.6, guide: 8.0, end: 11.5, back: [13.0, 14.6] };
+  const T = { lift: [1.5, 3.0], start: 3.0, end: 9.0, back: [10.0, 11.6] };
 
   let lastT = 0;
   function frameAt(t) {
@@ -198,16 +171,16 @@ function init(fig) {
 
     // sensor pulse right after the brush leaves and right after it returns
     const pulseAt = (a) => { const k = (t - a) / 0.9; return k > 0 && k < 1 ? k : -1; };
-    const k = Math.max(pulseAt(1.9), pulseAt(14.4));
+    const k = Math.max(pulseAt(1.9), pulseAt(11.4));
     if (k >= 0) { pulse.material.opacity = 0.9 * (1 - k); pulse.scale.setScalar(1 + k * 0.5); } else pulse.material.opacity = 0;
 
     // countdown: 3:00 at start, 0:01 just before the end screen
     const sec = t < T.start ? 180 : t >= T.end ? 0 : 180 - Math.floor(179 * (t - T.start) / (T.end - T.start));
-    const mode = t < T.start || t >= T.back[0] + 0.6 ? "off" : t < T.cat ? "start" : t < T.guide ? "cat" : t < T.end ? "guide" : "end";
+    const mode = t < T.start || t >= 11.4 ? "off" : t < T.end ? "start" : "end";
     drawScreen(mode, sec, t);
     barMat.emissiveIntensity = mode === "off" ? 0 : mode === "end" ? (Math.floor(t * 2) % 2 ? 0.4 : 2.2) : 1.4;
 
-    const bounds = [1.5, 3.0, 4.6, 8.0, 11.5, 13.0, 16];
+    const bounds = [1.5, 3.0, 9.0, 10.0, 13];
     const active = bounds.findIndex((b) => t < b);
     steps.forEach((s, i) => s.classList.toggle("is-on", i === active));
   }
