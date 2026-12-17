@@ -393,3 +393,11 @@
 .d-wide img { grid-column: 4 / span 6; }
 .d-wide .d-credit { grid-column: 4 / span 6; justify-self: start; }
 @media (max-width: 767px) { .d-wide img, .d-wide .d-credit { grid-column: 1 / -1; } }
+
+/* Process smaller (owner 2026-12-17): each image = 1 column, all 5 in one row (cols 4-8) */
+@media (min-width: 1200px) {
+  .d-process__item,
+  .d-process__item:nth-child(4n + 1) { grid-column: auto / span 1; }
+  .d-process__name { font-size: var(--fs-xs); line-height: 1.4; }
+  .d-process__num { font-size: var(--fs-xs); margin-top: 10px; }
+}
