@@ -726,3 +726,29 @@ button:focus-visible,
    menu = one item per column 10, 11, 12, each ending on its column's right edge,
    so "Contact" lines up with the right margin like the other right-aligned labels. */
 .header__nav a { justify-self: end; }
+
+/* 2026-12-17 (2): the menu is the reference line.
+   Menu items start at cols 10 / 11 / 12 (same as the Products tab).
+   Product hover text starts on that same col 10 line. */
+.header__nav a { justify-self: start; }
+
+.product__frame {
+  --span3: calc(3 * var(--col) + 2 * var(--gutter));
+  --span5: calc(5 * var(--col) + 4 * var(--gutter));
+  --span9: calc(9 * var(--col) + 8 * var(--gutter));
+}
+
+/* one image: image = edge to col 9, text = cols 10-12 */
+.product:hover .product__img,
+.product:focus-within .product__img { flex-basis: calc(var(--margin) + var(--span9)); }
+/* two images: image 1 = edge to col 5, image 2 = cols 6-9, text = cols 10-12 */
+.product.has-second:hover .product__img,
+.product.has-second:focus-within .product__img { flex-basis: calc(var(--margin) + var(--span5)); }
+.product.has-second:hover .product__img2,
+.product.has-second:focus-within .product__img2 { flex-basis: var(--span4); }
+.product:hover .product__info,
+.product:focus-within .product__info { flex-basis: calc(var(--span3) + var(--margin)); }
+
+.product__info-inner {
+  width: calc((100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 * 3 + 2 * var(--gutter) + var(--margin));
+}
