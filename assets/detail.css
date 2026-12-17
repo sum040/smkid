@@ -385,3 +385,11 @@
   .d-process__item,
   .d-process__item:nth-child(4n + 1) { grid-column: auto / span 1; }
 }
+
+/* Wide image row (full 12 columns) */
+.d-wide { margin: 0; padding-top: var(--space-section); row-gap: 12px; }
+.d-wide img { grid-column: 1 / -1; display: block; width: 100%; height: auto; }
+/* Wide view smaller (owner 2026-12-17): cols 4-9 */
+.d-wide img { grid-column: 4 / span 6; }
+.d-wide .d-credit { grid-column: 4 / span 6; justify-self: start; }
+@media (max-width: 767px) { .d-wide img, .d-wide .d-credit { grid-column: 1 / -1; } }
