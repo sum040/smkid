@@ -1,5 +1,5 @@
 /* Point-color dot that follows the mouse (owner request, 2026-12-17).
-   Mouse only: skipped on touch screens. Grows a little over links and buttons. */
+   Mouse only: skipped on touch screens. Grows only over clickable things (links, buttons). */
 (() => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
@@ -13,7 +13,7 @@
   window.addEventListener("mousemove", (e) => {
     x = e.clientX; y = e.clientY;
     if (!shown) { cx = x; cy = y; shown = true; dot.classList.add("is-visible"); }
-    const hot = e.target.closest("a, button, .product");
+    const hot = e.target.closest("a[href], button:not([disabled])");
     dot.classList.toggle("is-hot", !!hot);
   }, { passive: true });
 
