@@ -264,3 +264,14 @@ document.querySelector(".tabs").addEventListener("keydown", (e) => {
   next.focus();
   selectTab(next);
 });
+
+/* ---------- Hero video ----------
+   The hero switches to light text only when assets/video/hero.mp4 actually loads,
+   so the page still looks right before a video is added. */
+const heroVideo = document.querySelector(".intro__video");
+if (heroVideo) {
+  const intro = document.querySelector(".intro");
+  const on = () => intro.classList.add("has-video");
+  if (heroVideo.readyState >= 2) on();
+  else heroVideo.addEventListener("loadeddata", on, { once: true });
+}

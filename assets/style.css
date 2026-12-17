@@ -637,3 +637,55 @@ button:focus-visible,
 .product:focus-within .product__info-inner { transition-delay: 0.6s; }
 
 .cursor-dot.is-hot { width: 18px; height: 18px; opacity: 0.7; }
+
+/* ==========================================================
+   Hero video (background behind the intro text)
+   File: assets/video/hero.mp4. Until it loads, the hero stays white.
+   ========================================================== */
+.intro { position: relative; isolation: isolate; }
+
+.intro__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.intro__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Soft dark layer so white text stays readable on any video */
+.intro__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 35%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.intro.has-video .intro__media { opacity: 1; }
+.intro.has-video .intro__title { color: #ffffff; }
+.intro.has-video .intro__meta,
+.intro.has-video .intro__scroll { color: rgba(255, 255, 255, 0.8); }
+.intro.has-video .intro__meta { border-top-color: rgba(255, 255, 255, 0.35); }
+.intro.has-video ::selection { background: var(--point); color: var(--ink); }
+.intro__title,
+.intro__meta,
+.intro__scroll { transition: color 0.8s ease, border-color 0.8s ease, opacity 0.6s ease, transform 0.6s ease; }
+
+/* Product hover: slower, smoother slide (owner: "too fast", 2026-12-17) */
+.product__img,
+.product__img2,
+.product__info {
+  transition-duration: 1.4s;
+  transition-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+}
+.product__info-inner { transition: opacity 0.7s ease; }
+.product:hover .product__info-inner,
+.product:focus-within .product__info-inner { transition-delay: 0.9s; }
