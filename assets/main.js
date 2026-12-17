@@ -96,7 +96,7 @@ const PRODUCTS = [
     name: "Magnetic Switch Board",
     desc: "A magnetic board that fits over your light switch.",
     year: "2026", category: "Living", material: "ABS, Steel plate",
-    image: "assets/img/product-06.jpg?v=2",
+    image: "assets/img/product-06.jpg?v=2", pos: "88% 50%",
     image2: "assets/img/product-06-b.jpg?v=3",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
