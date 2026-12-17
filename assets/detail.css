@@ -206,3 +206,7 @@
 /* Film: the home hero clip, full width, muted loop */
 .d-film { margin: 0; padding-top: var(--space-section); padding-inline: var(--margin); }
 .d-film__video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #e9e9e9; }
+
+/* Specs: three-quarter product view above the table (owner 2026-12-17) */
+.d-angle { grid-column: 1 / -1; margin: 0 0 48px; }
+.d-angle img { display: block; width: 100%; height: auto; }
