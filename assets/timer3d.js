@@ -75,8 +75,9 @@ function init(fig) {
   scene.add(product);
 
   // Screen content drawn on a canvas, used as the display's glow map
-  const cv = document.createElement("canvas"); cv.width = 512; cv.height = 320;
+  const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 640;
   const cx = cv.getContext("2d");
+  cx.scale(2, 2);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   tex.flipY = false;
 
@@ -86,7 +87,7 @@ function init(fig) {
     rim: mat("#a7d3d6", { roughness: 0.5 }),
     pad: mat("#6f8a86", { roughness: 0.9 }),
     led: new THREE.MeshStandardMaterial({ color: "#f4f4f4", emissive: "#ffffff", emissiveIntensity: 0, roughness: 0.4 }),
-    display: mat("#0b0b0c", { roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.9, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 2.0 }),
+    display: mat("#0b0b0c", { roughness: 0.14, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.9, emissive: "#ffffff", emissiveMap: tex, emissiveIntensity: 1.5 }),
   };
   const barMat = mats.led;
 
@@ -138,48 +139,44 @@ function init(fig) {
   brush.position.copy(BRUSH_IN);
   scene.add(brush);
 
-  // ---------- Screen drawing ----------
-  const PX = 16; // pixel art cell
-  const catA = [
-    "..X.....X...",
-    "..XX...XX...",
-    "..XXXXXXX...",
-    ".XX.XXX.XX..",
-    ".XXXXXXXXX..",
-    "..XXXXXXX...",
-    "..XXXXXXXXX.",
-    "..XXXXXXX.XX",
-    "..X.X.X.X...",
-  ];
-  const drawPix = (rows, ox, oy, s, color) => {
-    cx.fillStyle = color;
-    rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch === "X") cx.fillRect(ox + x * s, oy + y * s, s - 1, s - 1); }));
-  };
+  // ---------- Screen drawing (follows the GUI renders in the Display section) ----------
+  // Thin white numbers, small uppercase caption, line-art pixel pictures taken from the renders.
+  const img = (name) => { const i = new Image(); i.src = new URL(`./img/${name}`, import.meta.url).href; i.onload = () => { if (!running) { frameAt(lastT); composer.render(); } }; return i; };
+  const pics = { guide: img("gui-guide.png"), cat: img("gui-cat.png"), yarn: img("gui-yarn.png") };
+  const F = "Pretendard, -apple-system, Helvetica, Arial, sans-serif";
+  if (document.fonts) ["200 120px", "300 17px", "300 40px"].forEach((f) => document.fonts.load(`${f} Pretendard`, "0123:456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!").then(() => { if (!running) { frameAt(lastT); composer.render(); } }));
   const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+  const caption = (txt, y) => {
+    cx.font = `300 17px ${F}`;
+    if ("letterSpacing" in cx) cx.letterSpacing = "0.6px";
+    cx.fillText(txt, 256, y);
+    if ("letterSpacing" in cx) cx.letterSpacing = "0px";
+  };
+  const pic = (im, x, y, w, rot = 0) => {
+    if (!im.complete || !im.naturalWidth) return;
+    const h = w * im.naturalHeight / im.naturalWidth;
+    cx.save(); cx.translate(x, y); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.restore();
+  };
   function drawScreen(mode, sec, t) {
     cx.clearRect(0, 0, 512, 320);
+    cx.imageSmoothingEnabled = true;
     if (mode === "off") { tex.needsUpdate = true; return; }
     cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
-    if (mode === "start") {
-      cx.font = "300 150px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText(fmt(sec), 256, 140);
-      cx.font = "600 22px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText("KEEP YOUR TEETH CLEAN", 256, 250);
-    } else if (mode === "cat") {
-      cx.font = "400 54px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText(fmt(sec), 256, 58);
-      const hop = Math.abs(Math.sin(t * 5)) * 14;
-      drawPix(catA, 150, 120 - hop, 12, "#ffffff");
-      const bx = 330 + Math.sin(t * 3) * 18;
-      cx.strokeStyle = "#ffffff"; cx.lineWidth = 5; cx.beginPath(); cx.arc(bx, 210, 22, 0, Math.PI * 2); cx.stroke();
-      cx.beginPath(); cx.moveTo(bx - 14, 196); cx.lineTo(bx + 14, 224); cx.moveTo(bx + 14, 196); cx.lineTo(bx - 14, 224); cx.stroke();
-      cx.font = "600 18px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText("BRUSH TEETH TO PLAY WITH CAT", 256, 290);
-    } else if (mode === "guide") {
-      cx.font = "400 54px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText(fmt(sec), 256, 58);
-      for (let i = 0; i < 7; i++) { cx.fillStyle = "#ffffff"; cx.fillRect(122 + i * 40, 150, 32, 40); cx.fillRect(122 + i * 40, 196, 32, 26); }
-      const dy = Math.sin(t * 6) * 22;
-      cx.fillStyle = "#81AFB6"; cx.fillRect(200, 140 + dy, 110, 18); cx.fillRect(250, 110 + dy, 10, 30);
-      cx.fillStyle = "#ffffff"; cx.font = "600 18px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText("BRUSH UP AND DOWN", 256, 275);
-    } else if (mode === "end") {
-      if (Math.floor(t * 2.5) % 2 === 0) { cx.font = "300 150px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText("0:00", 256, 140); }
-      cx.font = "600 22px Pretendard, Helvetica, Arial, sans-serif"; cx.fillText("GREAT JOB!", 256, 250);
+    if (mode === "start" || mode === "end") {
+      const blinkOff = mode === "end" && Math.floor(t * 2) % 2 === 1;
+      if (!blinkOff) { cx.font = `200 124px ${F}`; cx.fillText(mode === "end" ? "0:00" : fmt(sec), 256, 140); }
+      caption(mode === "end" ? "GREAT JOB!" : "KEEP YOUR TEETH CLEAN", 236);
+    } else {
+      cx.font = `300 40px ${F}`; cx.fillText(fmt(sec), 256, 62);
+      if (mode === "guide") {
+        // brush moves gently up and down with the arrows
+        pic(pics.guide, 256, 150 + Math.sin(t * 5) * 3, 262);
+      } else {
+        // cat rolls a little, yarn rolls beside it
+        pic(pics.cat, 232, 148 + Math.abs(Math.sin(t * 3)) * -4, 116, Math.sin(t * 3) * 0.06);
+        pic(pics.yarn, 318 + Math.sin(t * 2) * 6, 166, 58);
+      }
+      caption(mode === "guide" ? "BRUSH UP AND DOWN" : "BRUSH TEETH TO PLAY WITH CAT", 240);
     }
     tex.needsUpdate = true;
   }
@@ -208,7 +205,7 @@ function init(fig) {
     const sec = t < T.start ? 180 : t >= T.end ? 0 : 180 - Math.floor(179 * (t - T.start) / (T.end - T.start));
     const mode = t < T.start || t >= T.back[0] + 0.6 ? "off" : t < T.cat ? "start" : t < T.guide ? "cat" : t < T.end ? "guide" : "end";
     drawScreen(mode, sec, t);
-    barMat.emissiveIntensity = mode === "off" ? 0 : mode === "end" ? (Math.floor(t * 2.5) % 2 ? 0.4 : 2.2) : 1.4;
+    barMat.emissiveIntensity = mode === "off" ? 0 : mode === "end" ? (Math.floor(t * 2) % 2 ? 0.4 : 2.2) : 1.4;
 
     const bounds = [1.5, 3.0, 4.6, 8.0, 11.5, 13.0, 16];
     const active = bounds.findIndex((b) => t < b);
