@@ -65,10 +65,10 @@ const PRODUCTS = [
     name: "Life-Size Frame (XYZ Tape)",
     desc: "Pull three tapes from one corner to build a life-size frame of your furniture before you buy.",
     year: "2026", category: "Tool", material: "ABS, Steel tape",
-    image: "assets/img/product-04.jpg",
+    image: "assets/img/product-04.jpg?v=2",
     image2: "assets/img/product-04-b.jpg",
     credit: "Rendered by Gemini, ChatGPT",
-    alt: "Close-up of a dark gray measuring device with a display, a blue lock button and a braided strap.",
+    alt: "Close-up of a white measuring device with a display, a tape pulled out of a metal slot and a braided strap.",
     // Kept for a future detail page (not shown yet)
     forWhom: [
       "People buying large furniture online, such as sofas, beds and wardrobes.",
