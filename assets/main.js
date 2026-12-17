@@ -9,6 +9,7 @@ const PRODUCTS = [
     year: "2026", category: "Bath", material: "ABS, Silicone",
     link: "works/brushing-timer.html",
     image: "assets/img/product-01.jpg?v=2",
+    image2: "assets/img/product-01-hero.jpg",
     alt: "Close-up of the brushing timer holder: a soft mint body with a dark screen and a small light bar below it.",
     // Kept for a future detail page (not shown yet)
     problem: "There is no easy way to know how long you have brushed, so most people stop before the recommended two to three minutes. Turning on a timer with wet hands is a hassle too.",
@@ -130,19 +131,22 @@ const pad = (n) => String(n).padStart(2, "0");
 /* ---------- Render products ---------- */
 const workGrid = document.getElementById("work-grid");
 workGrid.innerHTML = PRODUCTS.map((p, i) => `
-  <${p.link ? `a href="${p.link}"` : `article tabindex="0"`} class="product reveal${p.link ? " product--link" : ""}" aria-label="${p.name}">
+  <${p.link ? `a href="${p.link}"` : `article tabindex="0"`} class="product reveal${p.link ? " product--link" : ""}${p.image2 ? " has-second" : ""}" aria-label="${p.name}">
     <div class="product__frame placeholder${p.image ? " has-image" : ""}">
-      <div class="product__img">${p.image
+      <div class="product__img${p.image ? "" : " placeholder"}">${p.image
         ? `<img src="${p.image}" alt="${p.alt || p.name}${p.credit ? ` (${p.credit})` : ""}" loading="lazy" decoding="async">`
         : `Product ${pad(i + 1)} — Render`}</div>
+      ${p.image2 ? `<div class="product__img2"><img src="${p.image2}" alt="" loading="lazy" decoding="async"></div>` : ""}
       <div class="product__info" aria-hidden="true">
-        <p class="product__info-desc">${p.desc}</p>
-        <dl class="product__info-specs">
-          <div><dt>Year</dt><dd>${p.year}</dd></div>
-          <div><dt>Category</dt><dd>${p.category}</dd></div>
-          <div><dt>Material</dt><dd>${p.material}</dd></div>
-        </dl>
-        ${p.credit ? `<p class="product__info-credit">${p.credit.replace(" by ", " by<br>")}</p>` : ""}
+        <div class="product__info-inner">
+          <p class="product__info-desc">${p.desc}</p>
+          <dl class="product__info-specs">
+            <div><dt>Year</dt><dd>${p.year}</dd></div>
+            <div><dt>Category</dt><dd>${p.category}</dd></div>
+            <div><dt>Material</dt><dd>${p.material}</dd></div>
+          </dl>
+          ${p.credit ? `<p class="product__info-credit">${p.credit}</p>` : ""}
+        </div>
       </div>
     </div>
     <p class="product__caption">

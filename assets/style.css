@@ -303,13 +303,14 @@ button {
 .panel.is-active { opacity: 1; transform: none; }
 
 /* ==========================================================
-   Work — 6 products, all the same size
-   2 per row (6 + 6), 3 rows
+   Work — 6 products, one wide row each (full 12 columns)
+   Hover: the main image is pushed to the left, a second image
+   (if any) and the description slide in from the right.
    ========================================================== */
-.work { row-gap: 80px; }
+.work { row-gap: 64px; }
 
 .product {
-  grid-column: span 6;
+  grid-column: 1 / -1;
   cursor: default;
 }
 
@@ -318,61 +319,82 @@ button {
 
 .product__frame {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 8 / 3;
+  display: flex;
+  overflow: hidden;
 }
 
-.product__img {
-  position: absolute;
-  inset: 0;
+.product__frame.has-image { background: var(--bg); }
+
+.product__img,
+.product__img2 {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 1.2s var(--ease);
+  transition: flex-basis 1s var(--ease);
 }
 
-.product:hover .product__img { transform: scale(1.03); }
+.product__img { flex: 0 0 100%; }
+.product__img2 { flex: 0 0 0%; }
+.product__img img,
+.product__img2 img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Hover strip: one slim bar along the bottom edge of the image */
 .product__info {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 14px 20px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  column-gap: 32px;
-  align-items: center;
+  flex: 0 0 0%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   text-transform: none;
   letter-spacing: 0;
-  font-size: var(--fs-s);
-  transform: translateY(100%);
-  transition: transform 0.6s var(--ease);
-  pointer-events: none;
+  transition: flex-basis 1s var(--ease);
 }
 
-.product:hover .product__info,
-.product:focus-within .product__info { transform: translateY(0); }
+.product__info-inner {
+  width: calc((100vw - 2 * var(--margin)) * 0.34);
+  min-width: 340px;
+  height: 100%;
+  padding: 8px 0 8px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.5s var(--ease), transform 0.9s var(--ease);
+}
 
-.product__info-desc { color: var(--ink); }
+.product:hover .product__img,
+.product:focus-within .product__img { flex-basis: 66%; }
+.product.has-second:hover .product__img,
+.product.has-second:focus-within .product__img { flex-basis: 33%; }
+.product.has-second:hover .product__img2,
+.product.has-second:focus-within .product__img2 { flex-basis: 33%; margin-left: var(--gutter); }
+.product:hover .product__info,
+.product:focus-within .product__info { flex-basis: 34%; }
+.product:hover .product__info-inner,
+.product:focus-within .product__info-inner { opacity: 1; transform: none; transition-delay: 0.25s; }
+
+.product__img2 { transition: flex-basis 1s var(--ease), margin-left 1s var(--ease); }
+
+.product__info-desc { font-size: var(--fs-m, 20px); line-height: 1.4; color: var(--ink); }
 
 .product__info-specs {
   display: grid;
-  grid-template-columns: repeat(3, auto);
-  column-gap: 20px;
-  font-size: var(--fs-xs);
+  grid-template-columns: 96px 1fr;
+  row-gap: 8px;
+  font-size: var(--fs-s);
 }
-
+.product__info-specs div { display: contents; }
 .product__info-specs dt { color: var(--ink-muted); }
 
 .product__info-credit {
-  font-size: 10px;
-  line-height: 1.3;
+  margin-top: auto;
+  font-size: var(--fs-xs);
   color: var(--ink-muted);
-  justify-self: end;
-  text-align: right;
 }
 
 /* Caption under each frame */
