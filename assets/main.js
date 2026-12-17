@@ -26,7 +26,7 @@ const PRODUCTS = [
     desc: "See at a glance which switch powers which device.",
     year: "2026", category: "Living", material: "PC, ABS",
     image: "assets/img/product-02.jpg?v=3",
-    image2: "assets/img/product-02-b.jpg",
+    image2: "assets/img/product-02-b.jpg?v=2",
     credit: "Rendered by Gemini, ChatGPT",
     alt: "Close-up of a cream and blue power strip: a black panel shows a name and watt use for each outlet, with a glowing power button.",
     // Kept for a future detail page (not shown yet)
