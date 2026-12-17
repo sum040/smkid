@@ -767,6 +767,8 @@ button:focus-visible,
 @font-face {
   font-family: "Neurimbo Gothic";
   src: url("fonts/NeurimboGothic-Regular.otf") format("opentype");
+  /* Hyphen (U+2D) left out: this font spaces it too wide, so Pretendard draws it */
+  unicode-range: U+0000-002C, U+002E-10FFFF;
   font-weight: 400;
   font-style: normal;
   font-display: swap;

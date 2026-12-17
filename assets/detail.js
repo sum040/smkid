@@ -28,3 +28,19 @@ const io = new IntersectionObserver((entries) => {
 }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
 
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* Fit the hero image into what is left of the first screen */
+(function () {
+  const frame = document.querySelector(".d-hero__frame");
+  if (!frame) return;
+  function fit() {
+    const top = frame.getBoundingClientRect().top + window.scrollY;
+    const h = Math.max(320, window.innerHeight - top - 40);
+    frame.style.setProperty("--hero-h", h + "px");
+    // Wider than 2.3:1 would cut the product, so narrow the frame instead.
+    frame.style.setProperty("--hero-w", Math.round(h * 2.3) + "px");
+  }
+  fit();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();

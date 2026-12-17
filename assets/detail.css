@@ -221,3 +221,13 @@
   font-synthesis: none;
   letter-spacing: 0;
 }
+
+/* First screen: title + whole hero image fit in one view (owner 2026-12-17).
+   detail.js sets the frame height to the space left below the title. */
+.d-hero { margin-top: 40px; }
+.d-hero__frame { aspect-ratio: auto; height: var(--hero-h, 60vh); min-height: 320px; background: #cbcbcb; }
+.d-hero__frame img { object-fit: contain; }
+.d-back, .d-count { margin-bottom: 40px; }
+.d-hero { margin-top: 32px; }
+.d-hero__frame { background: none; margin-inline: auto; max-width: var(--hero-w, 100%); }
+.d-hero__frame img { object-fit: cover; object-position: 50% 55%; }
