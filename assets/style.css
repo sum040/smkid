@@ -689,3 +689,30 @@ button:focus-visible,
 .product__info-inner { transition: opacity 0.7s ease; }
 .product:hover .product__info-inner,
 .product:focus-within .product__info-inner { transition-delay: 0.9s; }
+
+/* ==========================================================
+   Product hover snapped to the 12-column grid (2026-12-17)
+   With a second image: image 1 = edge to col 4, image 2 = cols 5-8, text = cols 9-12.
+   One image only:      image 1 = edge to col 8, text = cols 9-12.
+   ========================================================== */
+.product__frame {
+  --col: calc((100% - 2 * var(--margin) - 11 * var(--gutter)) / 12);
+  --span4: calc(4 * var(--col) + 3 * var(--gutter));
+}
+
+.product:hover .product__img,
+.product:focus-within .product__img { flex-basis: calc(var(--margin) + 2 * var(--span4) + var(--gutter)); }
+.product.has-second:hover .product__img,
+.product.has-second:focus-within .product__img { flex-basis: calc(var(--margin) + var(--span4)); }
+.product.has-second:hover .product__img2,
+.product.has-second:focus-within .product__img2 { flex-basis: var(--span4); margin-left: var(--gutter); }
+
+.product__info { transition-property: flex-basis, margin-left; }
+.product:hover .product__info,
+.product:focus-within .product__info { flex-basis: calc(var(--span4) + var(--margin)); margin-left: var(--gutter); }
+
+.product__info-inner {
+  width: calc((100vw - 2 * var(--margin) - 11 * var(--gutter)) / 12 * 4 + 3 * var(--gutter) + var(--margin));
+  min-width: 0;
+  padding-left: 0;
+}
