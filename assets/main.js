@@ -97,10 +97,10 @@ const SKETCHES = [
   { title: "Name Tag Power Strip", image: "assets/img/sketch-02.jpg?v=2", alt: "Line sketch of a four-outlet power strip with a long slot along its front, and a strip below showing 25W/h, 10W/h, 0W/h and 5W/h." },
   { title: "Flat-Side Toothpaste Cap", image: "assets/img/sketch-03.jpg", alt: "Line sketch of a toothpaste tube with a D-shaped cap, and top views of the cap shape." },
   { title: "Life-Size Frame", image: "assets/img/sketch-04.jpg", alt: "Line sketch of a box-shaped device with three tapes extending in x, y and z, a strap, and a display showing X, Y, Z in mm with a reset button." },
-  { title: "Hold Point" },
-  { title: "Quiet Timer" },
+  { title: "Bottle Ring", image: "assets/img/sketch-05.jpg", alt: "Line sketches of a ring-shaped tool with a split collar, and a hand turning it on a bottle neck." },
+  { title: "Two-Tier Stand", image: "assets/img/sketch-06.jpg", alt: "Line sketch of a two-level stand with a round hole and a side notch on top, holding a brush." },
   { title: "Divided Box", image: "assets/img/sketch-07.jpg", alt: "Line sketch of two storage boxes with three inner compartments, one square-cornered and one rounded." },
-  { title: "Bottle Ring", image: "assets/img/sketch-08.jpg", alt: "Line sketches of a ring-shaped tool with a split collar, and a hand turning it on a bottle neck." },
+  { title: "Slide Holder", image: "assets/img/sketch-08.jpg", alt: "Line sketch of a two-part holder that slides apart, with a dotted sponge end and a knob on top." },
   { title: "Ice Tray Pop", image: "assets/img/sketch-09.jpg", alt: "Line sketch of a long tray with a small square pressed out of its top, and a cube falling out." },
   { title: "Magnetic Board", image: "assets/img/sketch-10.jpg", alt: "Line sketch of a wall board with magnetic pieces and frames, and a side view of a frame on the board." },
   { title: "Edge Strip", image: "assets/img/sketch-11.jpg", alt: "Line sketch of a long wedge-shaped strip with a cord at one end, a pencil and a small cloud shape." },
@@ -117,12 +117,12 @@ const SKETCHES = [
   { title: "Cup Sleeve Face", image: "assets/img/sketch-22.jpg", alt: "Pencil sketch of a cup sleeve with a face that looks worried when hot and smiles when the drink is ready." },
   { title: "Pill Check Bowl", image: "assets/img/sketch-23.jpg", alt: "Pencil sketch of a half-round container with a lid window and a tilted side view, for checking what was taken." },
   { title: "Bar Grip", image: "assets/img/sketch-24.jpg", alt: "Pencil sketch of a curved grip with a hole that slides onto a bar, shown from two angles." },
-  { title: "Simple Stand" },
-  { title: "Fold Twice" },
-  { title: "Soft Corner" },
-  { title: "Cord Study" },
-  { title: "Last Step" },
-  { title: "Final Form" }
+  { title: "Petal Bowl", image: "assets/img/sketch-25.jpg", alt: "Line sketch of a bowl with petal-shaped flaps that fold closed into a round lid." },
+  { title: "Slot Hanger", image: "assets/img/sketch-26.jpg", alt: "Line sketch of a hanger with three small slots on the hook base." },
+  { title: "Speaker Dome", image: "assets/img/sketch-27.jpg", alt: "Line sketch of a small dome speaker hung over one person so another nearby is not disturbed." },
+  { title: "Monitor Clip", image: "assets/img/sketch-28.jpg", alt: "Line sketch of a clip on top of a monitor with a small item hanging from a string behind it." },
+  { title: "Strap Pot", image: "assets/img/sketch-29.jpg", alt: "Line sketch of a round pot with a slotted lid and a loop strap attached at the side." },
+  { title: "Rail Board", image: "assets/img/sketch-30.jpg", alt: "Line sketches of a board with vertical rails, before and after tools and notes are arranged." }
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
