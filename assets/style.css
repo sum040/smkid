@@ -550,3 +550,54 @@ button {
 
 .footer { border-top-color: rgba(255, 255, 255, 0.2); }
 .footer__top:hover { color: var(--on-accent); }
+
+/* ==========================================================
+   Point color #81AFB6 (2026-12-17)
+   Used only for hover, active and small accent details.
+   ========================================================== */
+:root { --point: #81AFB6; }
+
+::selection { background: var(--point); color: var(--ink); }
+
+.header__nav a::after,
+.tabs__btn::after { background: var(--point); height: 2px; }
+.tabs__btn.is-active span { color: var(--point); }
+
+.product .product__caption span:first-child { transition: color 0.3s var(--ease); }
+.product:hover .product__caption span:first-child { color: var(--point); }
+.product--link:hover .product__caption span:nth-child(2) { text-decoration-color: var(--point); text-decoration-thickness: 2px; }
+
+.product__info-inner::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-bottom: -12px;
+  background: var(--point);
+}
+
+.contact__mail { background-image: linear-gradient(var(--point), var(--point)); }
+.contact__mail:hover { color: var(--point); }
+.footer__top:hover { color: var(--point); }
+
+a:focus-visible,
+button:focus-visible,
+.tabs__btn:focus-visible { outline-color: var(--point); }
+
+/* Cursor dot (point color, follows the mouse) */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--point);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), width 0.35s var(--ease), height 0.35s var(--ease);
+  will-change: transform;
+}
+.cursor-dot.is-visible { opacity: 1; }
+.cursor-dot.is-hot { width: 28px; height: 28px; opacity: 0.6; }

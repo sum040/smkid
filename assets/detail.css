@@ -193,3 +193,9 @@
   font-size: var(--fs-xs);
   color: var(--ink-muted);
 }
+
+/* Point color #81AFB6: hover details */
+.d-back:hover,
+.d-next__back:hover { color: var(--point); }
+.d-next__name { background-image: linear-gradient(var(--point), var(--point)); }
+.d-next__link:hover .d-next__name { background-size: 100% 2px; }
