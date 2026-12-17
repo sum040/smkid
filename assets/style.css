@@ -601,3 +601,10 @@ button:focus-visible,
 }
 .cursor-dot.is-visible { opacity: 1; }
 .cursor-dot.is-hot { width: 28px; height: 28px; opacity: 0.6; }
+
+/* Home products: images run edge to edge (no side margin), captions stay on the grid */
+.product__frame {
+  width: calc(100% + 2 * var(--margin));
+  margin-left: calc(-1 * var(--margin));
+}
+.product__info-inner { padding-right: var(--margin); }
