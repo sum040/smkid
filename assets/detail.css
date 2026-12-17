@@ -401,3 +401,8 @@
   .d-process__name { font-size: var(--fs-xs); line-height: 1.4; }
   .d-process__num { font-size: var(--fs-xs); margin-top: 10px; }
 }
+/* Wide view right-aligned (owner 2026-12-17): cols 7-12 */
+@media (min-width: 768px) {
+  .d-wide img { grid-column: 7 / span 6; }
+  .d-wide .d-credit { grid-column: 7 / span 6; justify-self: end; }
+}
