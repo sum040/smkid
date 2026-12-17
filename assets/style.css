@@ -822,3 +822,11 @@ button:focus-visible,
 .intro { row-gap: 40px; }
 /* Center the capitals in the box: this font sits high in its line box */
 .intro__mark { padding: 0.18em 0.12em 0.03em; }
+
+/* Second image keeps its final size while its column opens,
+   so it is revealed instead of growing (owner 2026-12-17). */
+.product__frame { container-type: inline-size; }
+.product__img2 img {
+  flex: none; max-width: none;
+  width: calc(4 * (100cqw - 2 * var(--margin) - 11 * var(--gutter)) / 12 + 3 * var(--gutter));
+}
