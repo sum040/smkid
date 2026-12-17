@@ -755,7 +755,7 @@ button:focus-visible,
 
 /* Hero video readability (owner 2026-12-17: screen text in the video clashed with the title).
    Slight blur hides pixel text in the video; a darker layer behind the text area. */
-.intro__video { filter: blur(3px) brightness(0.85); transform: scale(1.03); }
+.intro__video { filter: brightness(0.85); }
 .intro__shade {
   background:
     linear-gradient(to right, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0.15) 100%),
