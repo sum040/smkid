@@ -90,7 +90,15 @@ const PRODUCTS = [
     ]
   },
   { name: "Product Five",  desc: "A short line that explains what this object does.", year: "2026", category: "Personal", material: "Stainless steel" },
-  { name: "Product Six",   desc: "A short line that explains what this object does.", year: "2026", category: "Home",     material: "Wood" }
+  {
+    name: "Magnetic Switch Board",
+    desc: "A magnetic board that fits over the light switch, so small notes and keys stay right where you turn off the lights.",
+    year: "2026", category: "Living", material: "ABS, Steel plate",
+    image: "assets/img/product-06.jpg",
+    image2: "assets/img/product-06-b.jpg",
+    credit: "Rendered by Gemini",
+    alt: "Close-up of a pale gray-green board mounted over two white light switches, with a round and a square metal magnet on it."
+  }
 ];
 
 /* Sketches: add `image` (and `alt`) to replace a gray frame */
