@@ -34,8 +34,11 @@ function init(fig) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
 
-  const camera = new THREE.PerspectiveCamera(28, 3 / 2, 0.1, 200);
-  camera.position.set(9, 4, 34);
+  // 200mm telephoto (full-frame equivalent): vertical FOV = 2*atan(12/200) ≈ 6.9°, camera far back
+  const FOV = 2 * Math.atan(12 / 200) * 180 / Math.PI;
+  const camera = new THREE.PerspectiveCamera(FOV, 3 / 2, 1, 600);
+  const dir = new THREE.Vector3(9, 4, 34).normalize();
+  camera.position.copy(dir.multiplyScalar(150)).add(new THREE.Vector3(0.5, 0, 1));
   camera.lookAt(0.5, 0, 1);
 
   scene.add(new THREE.HemisphereLight("#ffffff", "#d4d8d7", 0.7));

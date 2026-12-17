@@ -63,32 +63,23 @@
       </video>
     </figure>
 
-    <!-- How it works: hidden until step images are ready (owner 2026-12-17)
+    <!-- How it works: 3D, sensor based (owner 2026-12-17) -->
     <section class="grid d-block">
       <p class="d-label">How it works</p>
       <h2 class="d-heading reveal">One action. No buttons.</h2>
-      <ol class="d-steps">
-        <li class="d-step reveal">
-          <div class="d-step__frame placeholder">Image — Rest</div>
-          <p class="d-step__num">01</p>
-          <h3 class="d-step__title">Rest</h3>
-          <p class="d-step__text">While the toothbrush rests in the slot, its weight presses a switch at the bottom and the display stays off.</p>
-        </li>
-        <li class="d-step reveal">
-          <div class="d-step__frame placeholder">Image — Lift</div>
-          <p class="d-step__num">02</p>
-          <h3 class="d-step__title">Lift</h3>
-          <p class="d-step__text">Lift the brush and the switch pops up. The display lights up at 3:00 and starts counting down.</p>
-        </li>
-        <li class="d-step reveal">
-          <div class="d-step__frame placeholder">Image — Done</div>
-          <p class="d-step__num">03</p>
-          <h3 class="d-step__title">Done</h3>
-          <p class="d-step__text">At 0:00 a short sound and light mark the end. Put the brush back and it resets to 3:00.</p>
-        </li>
-      </ol>
+      <figure class="d-howto d-howto3d d-timer3d reveal" aria-label="3D animation: the toothbrush is lifted out, an infrared sensor notices and the timer starts at 3:00, a cat game screen and a brushing guide screen follow, the timer ends at 0:00, and the brush goes back in.">
+        <div class="d-howto3d__stage"></div>
+        <ol class="d-howto__steps">
+          <li class="hw-step"><span>01</span>Brush in, screen off</li>
+          <li class="hw-step"><span>02</span>Lift: the sensor notices</li>
+          <li class="hw-step"><span>03</span>Timer starts at 3:00</li>
+          <li class="hw-step"><span>04</span>Play with the cat</li>
+          <li class="hw-step"><span>05</span>Brushing guide</li>
+          <li class="hw-step"><span>06</span>Time's up, 0:00</li>
+          <li class="hw-step"><span>07</span>Put it back</li>
+        </ol>
+      </figure>
     </section>
-    -->
 
     <!-- Display -->
     <section class="grid d-block">
@@ -130,7 +121,8 @@
       <dl class="d-specs reveal">
         <div><dt>Dimensions</dt><dd>W 72 × D 70 × H 60 mm</dd></div>
         <div><dt>Material</dt><dd>ABS, Silicone</dd></div>
-        <div><dt>Timer</dt><dd>3:00 countdown, starts on lift</dd></div>
+        <div><dt>Sensor</dt><dd>Infrared, notices when the brush leaves and returns</dd></div>
+        <div><dt>Timer</dt><dd>3:00 countdown, starts when the brush is lifted</dd></div>
         <div><dt>Signal</dt><dd>Short sound and light at 0:00</dd></div>
         <div><dt>Brush reminder</dt><dd>After 180 uses (about 3 months)</dd></div>
         <div><dt>Year</dt><dd>2026</dd></div>
@@ -202,6 +194,8 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module" src="../assets/timer3d.js?v=1"></script>
   <script src="../assets/detail.js?v=36"></script>
   <script src="../assets/cursor.js?v=4"></script>
   <script src="../assets/header.js?v=2"></script>
