@@ -52,37 +52,46 @@ function init(fig) {
   wall.receiveShadow = true;
   scene.add(wall);
 
-  // Layout (board units)
-  const PX = 4.7;                 // switch column x
-  const SY = [1.7, -1.9];          // switch rows y
-  const PIVOT_X = PX + 0.95;       // lever tabs turn around the right end of the slot
+  // Layout (board units) — wide paddle switches like the owner's photo
+  const PX = 4.7;                  // switch column x
+  const SY = [1.95, -1.95];        // paddle rows y
+  const TAB_X = 0.75;              // tab travel: left end -TAB_X, right end +TAB_X
 
-  // Existing wall switch: plate + two small toggles
-  const plate = new THREE.Mesh(new RoundedBoxGeometry(4.6, 7.6, 0.35, 4, 0.3), mat("#f7f7f5", { transparent: false }));
-  plate.position.set(PX, -0.1, 0.18);
+  // Existing wall switch: tall plate + two big square paddles (rock left / right)
+  const plate = new THREE.Mesh(new RoundedBoxGeometry(6.4, 10.0, 0.35, 4, 0.5), mat("#f7f7f5", { transparent: false }));
+  plate.position.set(PX, 0, 0.18);
   scene.add(plate);
-  const nubs = SY.map((y) => {
-    const n = new THREE.Mesh(new RoundedBoxGeometry(1.3, 0.7, 0.7, 3, 0.15), mat("#ffffff", { transparent: false }));
-    n.position.set(PX + 0.3, y, 0.65);
-    scene.add(n);
-    return n;
+  const paddles = SY.map((y) => {
+    const g = new THREE.Group();
+    const p = new THREE.Mesh(new RoundedBoxGeometry(4.3, 3.75, 0.45, 3, 0.12), mat("#ffffff", { transparent: false }));
+    const mark = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.02), mat("#9a9a9a", { transparent: false }));
+    mark.position.set(1.4, 0, 0.235);
+    g.add(p, mark);
+    g.position.set(PX, y, 0.55);
+    scene.add(g);
+    return g;
   });
-  shadowAll(plate); nubs.forEach(shadowAll);
+  shadowAll(plate); paddles.forEach(shadowAll);
 
-  // Lever caps: a stem that clips on the toggle + a white tab in front of the board
-  const levers = SY.map((y, i) => {
-    const pivot = new THREE.Group();
-    pivot.position.set(PIVOT_X, y, 0);
-    const stem = new THREE.Mesh(new RoundedBoxGeometry(1.1, 0.75, 2.2, 3, 0.15), mat("#ffffff"));
-    stem.position.set(-0.55, 0, 1.6);
-    const tab = new THREE.Mesh(new RoundedBoxGeometry(2.5, 0.85, 0.9, 3, 0.2), mat("#ffffff"));
-    tab.position.set(-1.25, 0, 2.55);
-    pivot.add(stem, tab);
-    pivot.rotation.z = i === 1 ? Math.PI / 2 : 0; // bottom one points down (off), like the render
-    shadowAll(pivot);
-    scene.add(pivot);
-    return pivot;
+  // Lever caps: clip onto the paddle, a small tab comes out through a horizontal slot
+  const levers = SY.map((y) => {
+    const g = new THREE.Group();
+    const base = new THREE.Mesh(new RoundedBoxGeometry(1.6, 1.1, 0.5, 3, 0.15), mat("#ffffff"));
+    base.position.z = 1.05;
+    const tab = new THREE.Mesh(new RoundedBoxGeometry(1.0, 0.72, 2.3, 3, 0.2), mat("#ffffff"));
+    tab.position.z = 2.25;
+    g.add(base, tab);
+    g.position.set(PX, y, 0);
+    shadowAll(g);
+    scene.add(g);
+    return g;
   });
+  // state: +1 = tab at right end (paddle pressed right), -1 = left end
+  const setState = (i, v) => {
+    levers[i].position.x = PX + v * TAB_X;
+    paddles[i].rotation.y = v * 0.06;
+  };
+  setState(0, 1); setState(1, -1);
 
   // Board + raised switch panel, both with two slots
   const rr = (s, x, y, w, h, r) => {
@@ -93,9 +102,9 @@ function init(fig) {
     s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
     return s;
   };
-  const slots = (shape) => SY.forEach((y) => shape.holes.push(rr(new THREE.Path(), PX - 0.75, y - 0.55, 2.0, 1.1, 0.12)));
-  const boardShape = rr(new THREE.Shape(), -9.5, -6.2, 19, 12.4, 1.2); slots(boardShape);
-  const panelShape = rr(new THREE.Shape(), PX - 2.9, -5.0, 5.8, 9.6, 0.6); slots(panelShape);
+  const slots = (shape) => SY.forEach((y) => shape.holes.push(rr(new THREE.Path(), PX - TAB_X - 0.65, y - 0.5, 2 * TAB_X + 1.3, 1.0, 0.3)));
+  const boardShape = rr(new THREE.Shape(), -9.5, -6.6, 19.4, 13.2, 1.2); slots(boardShape);
+  const panelShape = rr(new THREE.Shape(), PX - 3.5, -5.3, 7.0, 10.6, 0.7); slots(panelShape);
   const bevel = { bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.14, bevelSegments: 4, curveSegments: 20 };
   const boardColor = "#b3c3c3";
   const board = new THREE.Group();
@@ -164,6 +173,9 @@ function init(fig) {
       g.position.z = (1 - p) * 4;
       setOpacity(g, Math.min(p, out));
     });
+    // switch as usual: the top tab slides left (off) and back right (on)
+    const flip = prog(t, 8.4, 9.0) - prog(t, 9.8, 10.4);
+    setState(0, 1 - 2 * flip);
 
     const pb = prog(t, 3.0, 4.4);
     board.position.z = BOARD_Z + (1 - pb) * 6;
@@ -176,9 +188,6 @@ function init(fig) {
       setOpacity(d, Math.min(p, out));
     });
 
-    // switch as usual: the top tab turns down and back up
-    const flip = prog(t, 8.4, 9.0) - prog(t, 9.8, 10.4);
-    levers[0].rotation.z = flip * Math.PI / 2;
 
     const active = t < 1.0 ? 0 : t < 2.8 ? 1 : t < 5.0 ? 2 : t < 8.2 ? 3 : t < 11 ? 4 : -1;
     steps.forEach((s, i) => s.classList.toggle("is-on", i === active));
