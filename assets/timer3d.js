@@ -141,15 +141,23 @@ function init(fig) {
 
   // ---------- Screen drawing: numbers only, thin type like the GUI renders ----------
   const F = "Pretendard, -apple-system, Helvetica, Arial, sans-serif";
-  if (document.fonts) document.fonts.load("200 140px Pretendard", "0123456789:").then(() => { if (!running) { frameAt(lastT); composer.render(); } });
+  if (document.fonts) Promise.all([document.fonts.load("200 128px Pretendard", "0123456789:"), document.fonts.load("300 17px Pretendard", "KEEPYOURTHCLANGBJ!")]).then(() => { if (!running) { frameAt(lastT); composer.render(); } });
   const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
   function drawScreen(mode, sec, t) {
     cx.clearRect(0, 0, 512, 320);
     const blinkOff = mode === "end" && Math.floor(t * 2) % 2 === 1;
     if (mode !== "off" && !blinkOff) {
       cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
-      cx.font = `200 140px ${F}`;
-      cx.fillText(fmt(sec), 256, 166);
+      cx.font = `200 128px ${F}`;
+      cx.fillText(fmt(sec), 256, 140);
+    }
+    if (mode !== "off") {
+      // one line under the numbers, like the GUI render
+      cx.fillStyle = "#ffffff"; cx.textAlign = "center"; cx.textBaseline = "middle";
+      cx.font = `300 17px ${F}`;
+      if ("letterSpacing" in cx) cx.letterSpacing = "0.6px";
+      cx.fillText(mode === "end" ? "GREAT JOB!" : "KEEP YOUR TEETH CLEAN", 256, 236);
+      if ("letterSpacing" in cx) cx.letterSpacing = "0px";
     }
     tex.needsUpdate = true;
   }
